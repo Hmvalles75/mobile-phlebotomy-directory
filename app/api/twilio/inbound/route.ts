@@ -13,6 +13,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { LISTED_PROVIDER } from '@/lib/providerAvailability'
 import twilio from 'twilio'
 import { processPatientReply } from '@/lib/patientSmsFlow'
 import { processProviderClaimResponse } from '@/lib/optedInRouting'
@@ -73,6 +74,7 @@ async function isOptedInProvider(phone: string): Promise<boolean> {
 
   const provider = await prisma.provider.findFirst({
     where: {
+      ...LISTED_PROVIDER,
       phonePublic: { in: phoneVariants },
       smsOptInAt: { not: null },
       smsOptOutAt: null

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { LISTED_PROVIDER } from '@/lib/providerAvailability'
 import { prisma } from '@/lib/prisma'
 
 export async function GET() {
@@ -9,6 +10,7 @@ export async function GET() {
         primaryState: true
       },
       where: {
+        ...LISTED_PROVIDER,
         primaryState: {
           not: null
         }

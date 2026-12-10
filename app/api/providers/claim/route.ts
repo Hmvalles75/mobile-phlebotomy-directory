@@ -1,4 +1,5 @@
 import { checkProviderEmail } from '@/lib/emailValidation'
+import { LISTED_PROVIDER } from '@/lib/providerAvailability'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { nanoid } from 'nanoid'
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
     }
 
     const provider = await prisma.provider.findUnique({
-      where: { id: providerId }
+      where: { id: providerId, ...LISTED_PROVIDER }
     })
 
     if (!provider) {
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest) {
     const token = nanoid(32)
 
     await prisma.provider.update({
-      where: { id: providerId },
+      where: { id: providerId, ...LISTED_PROVIDER },
       data: {
         status: 'PENDING',
         claimEmail: emailCheck.normalized,

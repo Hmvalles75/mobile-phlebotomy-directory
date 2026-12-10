@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import sg from '@sendgrid/mail'
 import { sendProviderWelcomeEmail } from '@/lib/providerWelcomeEmail'
 import { runAsActor } from '@/lib/providerAudit'
+import { isListedProvider, LISTED_PROVIDER } from '@/lib/providerAvailability'
 
 const stripe = process.env.STRIPE_SECRET_KEY
   ? new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2025-10-29.clover' })
@@ -75,12 +76,12 @@ async function __POST(req: NextRequest) {
         const providerId = session.metadata?.providerId
         const type = session.metadata?.type
 
-        if (!providerId) break
+        if (!providerId || !(await isListedProvider(providerId))) break
 
         // Update or create Stripe customer ID
         if (session.customer) {
           await prisma.provider.update({
-            where: { id: providerId },
+            where: { id: providerId, ...LISTED_PROVIDER },
             data: { stripeCustomerId: session.customer as string }
           })
         }
@@ -98,7 +99,7 @@ async function __POST(req: NextRequest) {
             trialExpiresAt.setDate(trialExpiresAt.getDate() + 30)
 
             await prisma.provider.update({
-              where: { id: providerId },
+              where: { id: providerId, ...LISTED_PROVIDER },
               data: {
                 stripePaymentMethodId: setupIntent.payment_method as string,
                 eligibleForLeads: true,  // Now eligible to receive leads
@@ -116,7 +117,7 @@ async function __POST(req: NextRequest) {
           const tier = session.metadata?.tier as 'FOUNDING_PARTNER' | 'STANDARD_PREMIUM' | 'HIGH_DENSITY' | 'CHARTER_MEMBER'
           if (tier) {
             const updated = await prisma.provider.update({
-              where: { id: providerId },
+              where: { id: providerId, ...LISTED_PROVIDER },
               data: {
                 listingTier: tier === 'HIGH_DENSITY' ? 'FEATURED' : 'PREMIUM',
                 featuredTier: tier,
@@ -171,10 +172,11 @@ async function __POST(req: NextRequest) {
                 ]
               }
             })
+            if (provider?.removedAt) break
             if (provider) {
               // Link the Stripe customer to the provider for future events
               await prisma.provider.update({
-                where: { id: provider.id },
+                where: { id: provider.id, ...LISTED_PROVIDER },
                 data: { stripeCustomerId: customerId }
               })
               console.log(`Linked Stripe customer ${customerId} to provider ${provider.id} via email fallback`)
@@ -191,7 +193,7 @@ async function __POST(req: NextRequest) {
           }
         }
 
-        if (provider && subscription.status === 'active') {
+        if (provider && !provider.removedAt && subscription.status === 'active') {
           // Try to detect tier from subscription price ID if metadata is missing
           const metadata = subscription.metadata || {}
           let tier = metadata.tier as 'FOUNDING_PARTNER' | 'STANDARD_PREMIUM' | 'HIGH_DENSITY' | 'CHARTER_MEMBER' | undefined
@@ -211,7 +213,7 @@ async function __POST(req: NextRequest) {
           const effectiveTier = tier || provider.featuredTier
 
           await prisma.provider.update({
-            where: { id: provider.id },
+            where: { id: provider.id, ...LISTED_PROVIDER },
             data: {
               listingTier: effectiveTier === 'HIGH_DENSITY' ? 'FEATURED' : 'PREMIUM',
               featuredTier: effectiveTier,

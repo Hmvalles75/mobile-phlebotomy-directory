@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { LISTED_PROVIDER } from '@/lib/providerAvailability'
 import { prisma } from '@/lib/prisma'
 
 export async function GET(req: NextRequest) {
@@ -16,6 +17,7 @@ export async function GET(req: NextRequest) {
     // Search providers by name, email, or phone
     const providers = await prisma.provider.findMany({
       where: {
+        ...LISTED_PROVIDER,
         OR: [
           { name: { contains: query, mode: 'insensitive' } },
           { email: { contains: query, mode: 'insensitive' } },

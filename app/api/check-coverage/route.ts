@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { LISTED_PROVIDER } from '@/lib/providerAvailability'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import zipcodes from 'zipcodes'
@@ -113,6 +114,7 @@ export async function POST(req: NextRequest) {
     // Step 3: Find city in database (optional - city might not be in DB)
     const cityRecord = await prisma.city.findFirst({
       where: {
+        ...LISTED_PROVIDER,
         AND: [
           { stateId: stateRecord.id },
           { name: { contains: city, mode: 'insensitive' } }
@@ -123,6 +125,7 @@ export async function POST(req: NextRequest) {
     // Step 4: Query providers that service this state (and optionally city)
     const providers = await prisma.provider.findMany({
       where: {
+        ...LISTED_PROVIDER,
         AND: [
           { status: { in: ['VERIFIED', 'PENDING', 'UNVERIFIED'] } },
           {

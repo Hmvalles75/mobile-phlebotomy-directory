@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { LISTED_PROVIDER } from '@/lib/providerAvailability'
 import { prisma } from '@/lib/prisma'
 
 export async function GET(req: NextRequest) {
@@ -14,7 +15,7 @@ export async function GET(req: NextRequest) {
     }
 
     const provider = await prisma.provider.findFirst({
-      where: { claimToken: token }
+      where: { claimToken: token, ...LISTED_PROVIDER }
     })
 
     if (!provider) {

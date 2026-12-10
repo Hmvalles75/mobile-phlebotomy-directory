@@ -14,6 +14,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { LISTED_PROVIDER } from '@/lib/providerAvailability'
 import { prisma } from '@/lib/prisma'
 import { OnboardingStatus } from '@prisma/client'
 import { rematchForProviderAfterChange } from '@/lib/leadRematch'
@@ -34,7 +35,7 @@ async function __GET(req: NextRequest) {
 
   // Find provider by onboarding token
   const provider = await prisma.provider.findUnique({
-    where: { onboardingToken: token },
+    where: { onboardingToken: token, ...LISTED_PROVIDER },
     select: {
       id: true,
       name: true,
@@ -132,7 +133,7 @@ async function __POST(req: NextRequest) {
 
     // Find provider by token
     const provider = await prisma.provider.findUnique({
-      where: { onboardingToken: token }
+      where: { onboardingToken: token, ...LISTED_PROVIDER }
     })
 
     if (!provider) {

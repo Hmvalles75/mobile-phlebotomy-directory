@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { LISTED_PROVIDER } from '@/lib/providerAvailability'
 import { PER_CLAIM_RESET } from '@/lib/claimReminder'
 import { prisma } from '@/lib/prisma'
 import { LeadOutcome } from '@prisma/client'
@@ -59,6 +60,7 @@ export async function POST(request: NextRequest) {
     // Find provider by phone number
     const provider = await prisma.provider.findFirst({
       where: {
+        ...LISTED_PROVIDER,
         OR: [
           { phonePublic: from },
           { phonePublic: from.replace(/^\+1/, '') }, // Try without country code

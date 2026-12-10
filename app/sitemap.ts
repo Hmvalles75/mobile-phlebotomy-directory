@@ -8,6 +8,8 @@ import { topMetroAreas } from '@/data/top-metros'
 import { metroHref } from '@/lib/seo/metroCanonical'
 import { isStubNoindex } from '@/lib/providerIndexing'
 
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL
 

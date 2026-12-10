@@ -19,6 +19,7 @@ import { emailOnboardingInvitation } from '@/lib/providerEmails'
 import { OnboardingStatus } from '@prisma/client'
 import crypto from 'crypto'
 import { runAsActor } from '@/lib/providerAudit'
+import { NOTIFIABLE_WHERE } from '@/lib/canNotify'
 
 /**
  * Generate a secure random token for onboarding
@@ -48,7 +49,7 @@ async function __POST(
 
     // Get provider
     const provider = await prisma.provider.findUnique({
-      where: { id },
+      where: { id, ...NOTIFIABLE_WHERE },
       select: {
         id: true,
         name: true,

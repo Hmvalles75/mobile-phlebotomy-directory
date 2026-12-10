@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { handBackLead } from '@/lib/handBackLead'
 import { emailAdmin } from '@/lib/adminEmail'
+import { isListedProvider } from '@/lib/providerAvailability'
 
 /**
  * One-tap outcome from the pre-SLA reminder email (lib/claimReminder.ts).
@@ -50,6 +51,10 @@ export async function GET(req: NextRequest) {
   const action = req.nextUrl.searchParams.get('do')
   if (!leadId || !providerId || (action !== 'working' && action !== 'booked' && action !== 'handback' && action !== 'unreachable')) {
     return page('Something is missing from that link', 'Open your dashboard and you can update the request from there.', '#dc2626')
+  }
+
+  if (!(await isListedProvider(providerId))) {
+    return page('Provider account unavailable', 'This link is no longer active.', '#6b7280')
   }
 
   const lead = await prisma.lead.findUnique({

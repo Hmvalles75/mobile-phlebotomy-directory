@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { NOTIFIABLE_WHERE } from '@/lib/canNotify'
 import { prisma } from '@/lib/prisma'
 import { emailOnboardingFollowUp } from '@/lib/providerEmails'
 
@@ -39,6 +40,7 @@ export async function GET(req: NextRequest) {
     // Find providers who were approved 24 hours ago but haven't onboarded
     const providers = await prisma.provider.findMany({
       where: {
+        ...NOTIFIABLE_WHERE,
         createdAt: {
           gte: twentySixHoursAgo,
           lte: twentyFourHoursAgo
