@@ -174,6 +174,7 @@ model Provider {
   services                 ProviderService[]
   institutionalOrders      InstitutionalOrder[]
   changeLog                ProviderChangeLog[]
+  removalSuppression       ProviderRemovalSuppression?
 
   @@index([primaryState])
   @@index([primaryCity])
@@ -181,6 +182,28 @@ model Provider {
   @@index([onboardingStatus])
   @@index([source])
   @@map("providers")
+}
+
+model ProviderRemovalSuppression {
+  providerId         String   @id
+  identityHashes     String[]
+  requestDatePacific DateTime @db.Date
+  provider           Provider @relation(fields: [providerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("provider_removal_suppression")
+}
+
+model ProviderChurnMetrics {
+  requestMonth        DateTime @db.Date
+  listingTier         String
+  removals            Int
+  accountAgeDaysTotal Int
+  leadsSent           Int
+  leadsClaimed        Int
+  leadsCompleted      Int
+
+  @@id([requestMonth, listingTier])
+  @@map("provider_churn_metrics")
 }
 
 // ────────────────────────────────────────────────────────────────────

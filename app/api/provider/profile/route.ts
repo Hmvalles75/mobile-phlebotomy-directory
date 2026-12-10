@@ -12,7 +12,7 @@ const TAGLINE_MAX = 160
 // GET - Fetch provider profile for editing
 async function __GET(req: NextRequest) {
   try {
-    const session = getSessionFromRequest(req)
+    const session = await getSessionFromRequest(req)
 
     if (!session) {
       return NextResponse.json(
@@ -91,7 +91,7 @@ async function __GET(req: NextRequest) {
 // POST - Update provider profile
 async function __POST(req: NextRequest) {
   try {
-    const session = getSessionFromRequest(req)
+    const session = await getSessionFromRequest(req)
 
     if (!session) {
       return NextResponse.json(

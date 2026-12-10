@@ -7,6 +7,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import type { OrderStatus } from '@prisma/client'
+import { isListedProvider } from '@/lib/providerAvailability'
 
 async function requireAdmin() {
   const ok = await verifyAdminSession()
@@ -110,6 +111,9 @@ export async function updateOrder(orderId: string, formData: FormData) {
     } else {
       data[k] = s === '' ? null : s
     }
+  }
+  if (data.assignedProviderId && !(await isListedProvider(data.assignedProviderId))) {
+    throw new Error('Provider is unavailable for assignment')
   }
   await prisma.institutionalOrder.update({ where: { id: orderId }, data })
   revalidatePath(`/admin/institutional/orders/${orderId}`)

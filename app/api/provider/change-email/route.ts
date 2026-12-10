@@ -22,7 +22,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  */
 async function __POST(req: NextRequest) {
   try {
-    const session = getSessionFromRequest(req)
+    const session = await getSessionFromRequest(req)
     if (!session) {
       return NextResponse.json({ ok: false, error: 'Not authenticated' }, { status: 401 })
     }

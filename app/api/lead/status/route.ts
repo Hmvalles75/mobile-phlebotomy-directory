@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
     // We check either:
     //   1. A logged-in dashboard session (cookie-based)
     //   2. A ?providerId=... URL param (used when returning via email link)
-    const session = getSessionFromRequest(req)
+    const session = await getSessionFromRequest(req)
     const requestingProviderId = session?.providerId || providerIdParam
 
     const isClaimedByRequester = !!(

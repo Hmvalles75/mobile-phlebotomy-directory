@@ -1,5 +1,6 @@
 import { nanoid } from 'nanoid'
 import { prisma } from './prisma'
+import { isListedProvider, LISTED_PROVIDER } from './providerAvailability'
 
 /**
  * Magic Link Authentication Utilities
@@ -51,6 +52,7 @@ export async function createMagicLinkToken(email: string): Promise<{ ok: boolean
     const normalizedEmail = email.toLowerCase().trim()
     const provider = await prisma.provider.findFirst({
       where: {
+        ...LISTED_PROVIDER,
         OR: [
           { claimEmail: { equals: normalizedEmail, mode: 'insensitive' } },
           { email: { equals: normalizedEmail, mode: 'insensitive' } }
@@ -71,7 +73,7 @@ export async function createMagicLinkToken(email: string): Promise<{ ok: boolean
 
     // Store token in provider record (we'll use claimToken field for now)
     await prisma.provider.update({
-      where: { id: provider.id },
+      where: { id: provider.id, ...LISTED_PROVIDER },
       data: {
         claimToken: token,
         // Previously computed and discarded, which is the whole reason the
@@ -92,7 +94,7 @@ export async function createMagicLinkToken(email: string): Promise<{ ok: boolean
 export async function verifyMagicLinkToken(token: string): Promise<{ ok: boolean; session?: AuthSession; error?: string }> {
   try {
     const provider = await prisma.provider.findFirst({
-      where: { claimToken: token }
+      where: { claimToken: token, ...LISTED_PROVIDER }
     })
 
     // Three different things produce this, and they used to be indistinguishable:
@@ -123,7 +125,7 @@ export async function verifyMagicLinkToken(token: string): Promise<{ ok: boolean
     }
 
     await prisma.provider.update({
-      where: { id: provider.id },
+      where: { id: provider.id, ...LISTED_PROVIDER },
       data: updateData
     })
 
@@ -172,7 +174,12 @@ export function verifySession(token: string): AuthSession | null {
 }
 
 // Get provider session from request headers or cookies
-export function getSessionFromRequest(request: Request): AuthSession | null {
+export async function getSessionFromRequest(request: Request): Promise<AuthSession | null> {
+  const session = readSessionFromRequest(request)
+  return session && await isListedProvider(session.providerId) ? session : null
+}
+
+function readSessionFromRequest(request: Request): AuthSession | null {
   // Try to get from Authorization header
   const authHeader = request.headers.get('authorization')
   if (authHeader?.startsWith('Bearer ')) {

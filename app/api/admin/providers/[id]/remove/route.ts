@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { prisma } from '@/lib/prisma'
 import { verifyAdminSessionFromCookies } from '@/lib/admin-auth'
 import { runAsActor } from '@/lib/providerAudit'
@@ -126,6 +127,13 @@ async function __POST(
       : provider.primaryStateSlug
         ? `/us/${provider.primaryStateSlug}`
         : '/search'
+
+    revalidatePath(`/provider/${provider.slug}`)
+    revalidatePath(`/api/provider-card/${provider.slug}`)
+    revalidatePath('/sitemap.xml')
+    revalidatePath('/search')
+    revalidatePath('/providers')
+    revalidatePath('/us', 'layout')
 
     console.log(
       `[Admin] Removed provider ${updated.slug}: ${reason}` +

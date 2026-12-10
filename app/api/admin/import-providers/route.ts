@@ -82,6 +82,14 @@ export async function POST(req: NextRequest) {
     for (const provider of providers) {
       try {
         const slug = slugify(provider.name)
+        const previous = await prisma.provider.findUnique({
+          where: { slug },
+          select: { removedAt: true, doNotRelist: true },
+        })
+        if (previous?.removedAt || previous?.doNotRelist) {
+          skipped++
+          continue
+        }
 
         // Create or update provider
         const dbProvider = await prisma.provider.upsert({

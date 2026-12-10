@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { NO_TRACKING } from '@/lib/sendTransactionalEmail'
 import { createMagicLinkToken } from '@/lib/auth'
+import { LISTED_PROVIDER } from '@/lib/providerAvailability'
 import sg from '@sendgrid/mail'
 
 export async function POST(req: NextRequest) {
@@ -39,6 +40,7 @@ export async function POST(req: NextRequest) {
     const normalizedEmail = email.toLowerCase().trim()
     const provider = await prisma.provider.findFirst({
       where: {
+        ...LISTED_PROVIDER,
         OR: [
           { claimEmail: { equals: normalizedEmail, mode: 'insensitive' } },
           { email: { equals: normalizedEmail, mode: 'insensitive' } }
@@ -56,7 +58,7 @@ export async function POST(req: NextRequest) {
     // Set claimEmail if not already set (first time claiming)
     if (!provider.claimEmail) {
       await prisma.provider.update({
-        where: { id: provider.id },
+        where: { id: provider.id, ...LISTED_PROVIDER },
         data: { claimEmail: normalizedEmail }
       })
     }

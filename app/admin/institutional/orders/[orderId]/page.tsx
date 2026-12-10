@@ -91,7 +91,7 @@ export default async function OrderDetailPage({ params }: Props) {
       },
     }),
     prisma.provider.findMany({
-      where: { status: 'VERIFIED', eligibleForLeads: true },
+      where: { status: 'VERIFIED', eligibleForLeads: true, removedAt: null },
       select: { id: true, name: true, primaryCity: true, primaryState: true },
       orderBy: { name: 'asc' },
     }),

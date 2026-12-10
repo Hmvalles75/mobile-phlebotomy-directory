@@ -4,6 +4,7 @@ import { PER_CLAIM_RESET } from '@/lib/claimReminder'
 import { notifyProviderOfLead } from '@/lib/notifyProvider'
 import { sendPatientClaimNotice } from '@/lib/patientClaimNotice'
 import { cancelLeadNotifications } from '@/lib/cancelLeadNotifications'
+import { LISTED_PROVIDER } from '@/lib/providerAvailability'
 
 export async function POST(req: NextRequest) {
   try {
@@ -25,7 +26,7 @@ export async function POST(req: NextRequest) {
 
     // Verify provider exists
     const provider = await prisma.provider.findUnique({
-      where: { id: providerId },
+      where: { id: providerId, ...LISTED_PROVIDER },
       // phonePublic feeds the patient claim notice — recognising the number
       // that is about to ring is the whole point of that email.
       select: { id: true, name: true, phonePublic: true, phone: true }

@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic'
  * already OPEN in their radius. See lib/dormantProviders.ts.
  */
 async function __POST(req: NextRequest) {
-  const session = getSessionFromRequest(req)
+  const session = await getSessionFromRequest(req)
   if (!session) {
     return NextResponse.json({ ok: false, error: 'Not authenticated' }, { status: 401 })
   }

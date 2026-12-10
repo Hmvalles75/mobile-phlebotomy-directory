@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
 
   try {
     // Verify authentication
-    const session = getSessionFromRequest(req)
+    const session = await getSessionFromRequest(req)
 
     if (!session) {
       return NextResponse.json(

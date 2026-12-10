@@ -7,7 +7,7 @@ import { PAID_HEAD_START_SECONDS } from '@/lib/leadNotifications'
 export async function GET(req: NextRequest) {
   try {
     // Verify authentication
-    const session = getSessionFromRequest(req)
+    const session = await getSessionFromRequest(req)
 
     if (!session) {
       return NextResponse.json(

@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic'
  * only while the lead is still CLAIMED with no terminal outcome already logged.
  */
 export async function POST(req: NextRequest) {
-  const session = getSessionFromRequest(req)
+  const session = await getSessionFromRequest(req)
   if (!session) {
     return NextResponse.json({ ok: false, error: 'Not authenticated' }, { status: 401 })
   }

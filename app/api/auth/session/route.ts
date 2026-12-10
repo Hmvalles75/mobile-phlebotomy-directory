@@ -4,7 +4,7 @@ import { prisma } from '@/lib/prisma'
 
 export async function GET(req: NextRequest) {
   try {
-    const session = getSessionFromRequest(req)
+    const session = await getSessionFromRequest(req)
 
     if (!session) {
       return NextResponse.json(
