@@ -74,6 +74,7 @@ export const ProviderSchema = z.object({
   createdAt: z.string(),
   updatedAt: z.string(),
   // Feature flags
+  referralEnabled: z.boolean().optional(),
   isFeatured: z.boolean().optional(),
   isFeaturedCity: z.boolean().optional(),
   featuredTier: z.string().optional(),

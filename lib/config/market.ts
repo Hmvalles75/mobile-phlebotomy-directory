@@ -84,9 +84,9 @@ export const MARKET_CONFIG: MarketConfig = {
   // LA-specific marketing copy
   GEO_COPY: {
     headline: 'Mobile Phlebotomy in Los Angeles',
-    subheadline: 'Licensed phlebotomists serving Los Angeles County. Same-day appointments available.',
+    subheadline: 'Browse mobile phlebotomy listings and confirm coverage with the provider.',
     ctaText: 'Find a Phlebotomist in LA',
-    trustSignal: 'Serving all of Los Angeles County'
+    trustSignal: 'Los Angeles County directory'
   }
 }
 

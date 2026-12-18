@@ -241,7 +241,7 @@ export function LeadFormModal({
                 Request Submitted!
               </h2>
               <p className="text-gray-600">
-                A licensed mobile phlebotomist will contact you shortly to schedule your appointment.
+                A provider may contact you if they can take your request.
               </p>
             </div>
           ) : (
@@ -250,7 +250,7 @@ export function LeadFormModal({
                 Request a Home Blood Draw
               </h2>
               <p className="text-gray-600 mb-4">
-                Fill out the form below and a licensed phlebotomist will contact you to schedule your appointment.
+                Submit your request for eligible providers in your area. A provider who can take the request may contact you.
               </p>
 
               {/* B2B funnel diversion — surfaces /request-coverage so orgs
@@ -525,7 +525,7 @@ export function LeadFormModal({
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="STANDARD">Standard (earliest availability within 24–48 hours)</option>
-                    <option value="STAT">STAT/Urgent (same day)</option>
+                    <option value="STAT">Urgent (preferred timing)</option>
                   </select>
                 </div>
 
@@ -554,7 +554,7 @@ export function LeadFormModal({
 
                 {/* Privacy Notice */}
                 <p className="text-xs text-gray-500">
-                  By submitting, you consent to be contacted by a licensed mobile phlebotomist regarding your request.
+                  By submitting, you consent to be contacted by a mobile phlebotomy provider regarding your request.
                 </p>
 
                 {/* Error Message */}

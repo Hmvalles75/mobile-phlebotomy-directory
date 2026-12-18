@@ -33,7 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     where: { removedAt: null, isFixedSite: false },
     select: {
       slug: true,
-      updatedAt: true,
       status: true,
       description: true,
       primaryCity: true,
@@ -51,49 +50,46 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1,
     },
     {
-      url: `${baseUrl}/search`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/add-provider`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
+      url: `${baseUrl}/mobile-phlebotomy-insurance-coverage`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/at-home-blood-draw-services`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/mobile-phlebotomy-cost`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -102,7 +98,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // largest lead source and the national page ranks for the generic query
       // but not the state one.
       url: `${baseUrl}/mobile-phlebotomy-cost-florida`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -111,49 +106,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // which answers the patient question about their own insurance; this one
       // answers what a phlebotomist needs to carry.
       url: `${baseUrl}/mobile-phlebotomist-insurance-requirements`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/resources`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/can-mobile-phlebotomists-bill-medicare`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/how-to-get-patients-as-a-mobile-phlebotomist`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/how-to-get-contracts-mobile-phlebotomy`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/mobile-phlebotomy-1099-contractor`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/best-website-builders-mobile-phlebotomy`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/for-networks`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -166,13 +153,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 10-100x a single consumer draw.
     {
       url: `${baseUrl}/request-coverage`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/corporate-phlebotomy`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -182,7 +167,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // at 51-200/month, a Harvard group at 50-100 — and both arrived through
       // search. Same buyer value as /request-coverage, so same priority.
       url: `${baseUrl}/clinical-trials-mobile-phlebotomy`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -192,7 +176,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // could cite for 'event phlebotomy staffing'. Same buyer value as the
       // research page, same priority.
       url: `${baseUrl}/event-phlebotomy-staffing`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -201,13 +184,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // Google had no path to it at all. Targets "partnership" and "contract
       // services" queries, which is the same buyer as the pages above.
       url: `${baseUrl}/mobile-phlebotomy-partnership`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/providers`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.85,
     },
@@ -217,7 +198,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (let i = 2; i <= providerIndexPages; i++) {
     routes.push({
       url: `${baseUrl}/providers/page/${i}`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.6,
     })
@@ -227,19 +207,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   providers.forEach((provider) => {
     routes.push({
       url: `${baseUrl}/provider/${provider.slug}`,
-      lastModified: new Date(provider.updatedAt),
       changeFrequency: 'weekly',
       priority: 0.8,
     })
   })
 
-  routes.push({ url: `${baseUrl}/us`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 })
+  routes.push({ url: `${baseUrl}/us`, changeFrequency: 'weekly', priority: 0.7 })
 
   // Add all 51 state pages (50 states + DC)
   for (const stateSlug of Object.keys(STATE_DATA)) {
     routes.push({
       url: `${baseUrl}/us/${stateSlug}`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.7,
     })
@@ -252,7 +230,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (cityInfo.noProviders) continue
     routes.push({
       url: `${baseUrl}/us/${cityInfo.stateSlug}/${cityInfo.citySlug}`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.6,
     })
@@ -276,7 +253,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (metroHref(metro) !== `/us/metro/${metro.slug}`) continue
     routes.push({
       url: `${baseUrl}/us/metro/${metro.slug}`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.8,
     })
@@ -293,7 +269,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   customPages.forEach((page) => {
     routes.push({
       url: `${baseUrl}/${page.slug}`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: page.priority,
     })

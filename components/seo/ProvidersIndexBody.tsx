@@ -33,7 +33,7 @@ export default function ProvidersIndexBody({ providers, pageNum, totalPages, tot
             All Mobile Phlebotomy Providers
           </h1>
           <p className="text-gray-600">
-            Browse every verified mobile phlebotomy provider in our network. Showing {start}–{end} of {totalCount}.
+            Browse mobile phlebotomy listings. Confirm availability directly with the provider. Showing {start}–{end} of {totalCount}.
           </p>
         </div>
       </div>

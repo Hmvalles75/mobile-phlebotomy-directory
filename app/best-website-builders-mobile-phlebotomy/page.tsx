@@ -14,7 +14,6 @@ export const metadata: Metadata = {
 }
 
 export default function WebsiteBuildersPage() {
-  const today = new Date().toISOString().split('T')[0]
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -24,7 +23,6 @@ export default function WebsiteBuildersPage() {
     author: { '@type': 'Organization', name: 'MobilePhlebotomy.org', url: 'https://www.mobilephlebotomy.org' },
     publisher: { '@type': 'Organization', name: 'MobilePhlebotomy.org', url: 'https://www.mobilephlebotomy.org' },
     datePublished: '2025-06-01',
-    dateModified: today,
     mainEntityOfPage: 'https://www.mobilephlebotomy.org/best-website-builders-mobile-phlebotomy'
   }
 

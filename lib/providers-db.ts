@@ -1,5 +1,7 @@
 import { prisma } from './prisma'
 import type { EnrichedProvider } from './providers'
+import { normalizeProviderWebsite } from './providerWebsite'
+import { primaryZipOf } from './providerCoverage'
 
 // Re-export EnrichedProvider type for consumers
 export type { EnrichedProvider } from './providers'
@@ -17,7 +19,7 @@ function toEnrichedProvider(provider: any): EnrichedProvider {
     name: provider.name,
     slug: provider.slug,
     phone: provider.phone || provider.phonePublic || undefined,
-    website: provider.website || undefined,
+    website: normalizeProviderWebsite(provider.website),
     email: provider.email || undefined,
     description: provider.description || undefined,
     tagline: provider.tagline || undefined,
@@ -61,6 +63,11 @@ function toEnrichedProvider(provider: any): EnrichedProvider {
     isFeaturedCity: provider.isFeaturedCity || false,
     // Fixed-site quarantine flag — see lib/providers-city.ts for why this exists.
     isFixedSite: provider.isFixedSite || false,
+    // Display only. Dispatch still evaluates the patient's ZIP and request.
+    referralEnabled: !provider.isFixedSite && provider.notifyEnabled === true &&
+      (provider.isFeatured === true || (provider.eligibleForLeads === true && provider.status === 'VERIFIED')) &&
+      Boolean(provider.notificationEmail || provider.claimEmail || provider.email) &&
+      primaryZipOf(provider) !== null,
     serviceRadiusMiles: provider.serviceRadiusMiles ?? undefined,
     coords: provider.coords ? { lat: provider.coords.lat, lng: provider.coords.lng } : undefined,
     // Languages
@@ -86,6 +93,18 @@ function toEnrichedProvider(provider: any): EnrichedProvider {
   }
 }
 
+export class ProviderDirectoryUnavailable extends Error {
+  constructor(operation: string, cause: unknown) {
+    super('Provider directory is temporarily unavailable')
+    this.name = 'ProviderDirectoryUnavailable'
+    const details = cause as { code?: unknown; errorCode?: unknown } | null
+    const code = details?.code ?? details?.errorCode
+    console.error('[provider-directory] read_failed', {
+      operation, code: typeof code === 'string' && /^P\d{4}$/.test(code) ? code : undefined,
+    })
+  }
+}
+
 export async function getAllProviders(): Promise<EnrichedProvider[]> {
   try {
     const providers = await prisma.provider.findMany({
@@ -98,6 +117,10 @@ export async function getAllProviders(): Promise<EnrichedProvider[]> {
         phonePublic: true,
         website: true,
         email: true,
+        claimEmail: true,
+        notificationEmail: true,
+        eligibleForLeads: true,
+        notifyEnabled: true,
         description: true,
         tagline: true,
         rating: true,
@@ -147,8 +170,9 @@ export async function getAllProviders(): Promise<EnrichedProvider[]> {
 
     return providers.map(toEnrichedProvider)
   } catch (error) {
-    console.error('Error fetching providers from database:', error)
-    return []
+    // A rejection leaves Next's last successful cache value intact on
+    // revalidation. A successful empty query still returns [].
+    throw new ProviderDirectoryUnavailable('list', error)
   }
 }
 
@@ -178,8 +202,7 @@ export async function getProviderBySlug(slug: string): Promise<EnrichedProvider 
     if (!provider) return null
     return toEnrichedProvider(provider)
   } catch (error) {
-    console.error('Error fetching provider by slug:', error)
-    return null
+    throw new ProviderDirectoryUnavailable('profile', error)
   }
 }
 

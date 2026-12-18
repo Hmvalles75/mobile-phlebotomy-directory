@@ -16,6 +16,7 @@ export interface EnrichedProvider {
   categoryName?: string
   url?: string
   isFixedSite?: boolean
+  referralEnabled?: boolean
   serviceRadiusMiles?: number
   coords?: { lat: number; lng: number }
   /** @deprecated legacy JSON-era field. NEVER populated from the database —

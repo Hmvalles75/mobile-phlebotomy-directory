@@ -25,12 +25,12 @@ export function stateMetaText(stateName: string, n: number): { title: string; de
   if (n >= COUNT_THRESHOLD) {
     return {
       title: `Mobile Phlebotomy in ${stateName} | ${n} At-Home Blood Draw Providers (2026)`,
-      description: `Compare ${n} licensed mobile phlebotomists across ${stateName}. At-home blood draws for patients, families, and facilities. Request a draw and get matched with a local provider.`,
+      description: `Browse mobile phlebotomy listings in ${stateName}. Confirm service coverage and scheduling directly, or submit a blood draw request.`,
     }
   }
   return {
     title: `Mobile Phlebotomy in ${stateName} | At-Home Blood Draws Near You (2026)`,
-    description: `Find licensed mobile phlebotomists in ${stateName} for at-home blood draws. Request a draw and we'll match you with a local provider.`,
+    description: `Browse mobile phlebotomy listings in ${stateName}. Confirm service coverage and scheduling directly, or submit a blood draw request.`,
   }
 }
 
@@ -40,12 +40,12 @@ export function cityMetaText(city: string, st: string, n: number): { title: stri
       // "Local" was dropped 2026-09-28: N counts regional providers too (based within 100 miles), and
       // on metro pages near state lines most of them are (Philadelphia: 62, of which 4 are in the city).
       title: `Mobile Phlebotomy in ${city}, ${st} | ${n} At-Home Blood Draw Providers`,
-      description: `Compare ${n} licensed mobile phlebotomists serving ${city}, ${st}. At-home blood draws for patients, families, and facilities. Request a draw and get matched with a local provider.`,
+      description: `Browse mobile phlebotomy listings in ${city}, ${st}. Confirm service coverage and scheduling directly, or submit a blood draw request.`,
     }
   }
   return {
     title: `Mobile Phlebotomy in ${city}, ${st} | At-Home Blood Draws Near You`,
-    description: `Find a licensed mobile phlebotomist serving ${city}, ${st} for at-home blood draws. Request a draw and we'll match you with a local provider.`,
+    description: `Browse mobile phlebotomy listings in ${city}, ${st}. Confirm service coverage and scheduling directly, or submit a blood draw request.`,
   }
 }
 

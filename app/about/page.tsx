@@ -2,11 +2,11 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'About MobilePhlebotomy.org | Our Mission & Provider Network',
-  description: 'Learn about MobilePhlebotomy.org \u2014 the nationwide directory connecting patients with certified mobile phlebotomists for convenient at-home blood draws.',
+  description: 'Learn about MobilePhlebotomy.org \u2014 the nationwide directory helping patients find independent mobile phlebotomists for convenient at-home blood draws.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About MobilePhlebotomy.org',
-    description: 'The nationwide directory connecting patients with certified mobile phlebotomists for at-home blood draws.',
+    description: 'The nationwide directory helping patients find independent mobile phlebotomists for at-home blood draws.',
     type: 'website',
   },
 }
@@ -21,7 +21,7 @@ export default function About() {
             
             <div className="prose prose-lg max-w-none">
               <p className="text-xl text-gray-600 mb-8">
-                The nation&apos;s premier directory connecting patients with certified mobile phlebotomy services for convenient, at-home blood draws and lab collections.
+                MobilePhlebotomy.org lists independent providers offering at-home blood draws and specimen collection.
               </p>
 
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Mission</h2>
@@ -67,7 +67,7 @@ export default function About() {
                 <div className="text-center">
                   <div className="text-4xl mb-3">👨‍⚕️</div>
                   <h3 className="font-semibold text-gray-900 mb-2">Professional</h3>
-                  <p className="text-gray-600 text-sm">Licensed, insured, and experienced phlebotomists</p>
+                  <p className="text-gray-600 text-sm">Ask providers about their credentials and insurance</p>
                 </div>
                 
                 <div className="text-center">
@@ -77,17 +77,9 @@ export default function About() {
                 </div>
               </div>
 
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Quality Standards</h2>
-              <p className="text-gray-600 mb-4">
-                All providers in our directory must meet strict quality standards:
-              </p>
-              <ul className="list-disc pl-6 text-gray-600 mb-8">
-                <li>Current phlebotomy certification or nursing license</li>
-                <li>Professional liability insurance</li>
-                <li>Background checks and verification</li>
-                <li>Ongoing education and training</li>
-                <li>Positive patient reviews and ratings</li>
-              </ul>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Directory listings and referrals</h2>
+              <p className="text-gray-600 mb-4">Directory listings include providers you can contact directly. A referral request is sent only to eligible providers who match the request. The provider confirms appointment availability.</p>
+              <p className="text-gray-600 mb-8">Ask the provider about their training, credentials, and insurance. A platform listing status does not verify those qualifications.</p>
 
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Common Services</h2>
               <div className="grid md:grid-cols-2 gap-4 mb-8">

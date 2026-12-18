@@ -18,6 +18,6 @@ export function filterProvidersByState(all: EnrichedProvider[], stateAbbrOrName:
 
 export const getProvidersForState = unstable_cache(
   async (stateAbbr: string): Promise<EnrichedProvider[]> => filterProvidersByState(await getAllProvidersCached(), stateAbbr),
-  ['providers-for-state'],
+  ['providers-for-state-v2'],
   { revalidate: 300, tags: ['internal-links'] },
 )

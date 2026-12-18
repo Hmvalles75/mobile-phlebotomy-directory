@@ -11,9 +11,9 @@ import ProvidersIndexBody from '@/components/seo/ProvidersIndexBody'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'All Mobile Phlebotomy Providers | Verified Directory',
+  title: 'All Mobile Phlebotomy Providers | Provider Directory',
   description:
-    'Browse the full directory of verified mobile phlebotomy providers. Find at-home blood draw services across all 50 US states.',
+    'Browse the mobile phlebotomy directory. Find at-home blood draw services across all 50 US states.',
   alternates: { canonical: `${SITE_URL}/providers` },
   robots: { index: true, follow: true },
 }

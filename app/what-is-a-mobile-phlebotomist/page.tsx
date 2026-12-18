@@ -309,7 +309,7 @@ export default function WhatIsAMobilePhlebotomistPage() {
                 <strong>$75–$150 per visit</strong> is the typical mobile phlebotomy service fee in 2026. Lab processing fees are billed separately.
               </p>
               <p className="text-gray-700">
-                Independent mobile phlebotomists usually charge $60–$100. National services like Quest Mobile run around $79 and Getlabs starts at $35. Medicare and Medicaid patients typically pay $0–$25 when the draw is medically necessary and ordered by a physician.
+                Independent mobile phlebotomists usually charge $60–$100. National services like Quest Mobile run around $79 and Getlabs starts at $35. Laboratory testing and mobile collection may be billed separately. Ask your plan and the billing providers what is covered and what you would owe.
               </p>
             </div>
             <p className="text-gray-700">

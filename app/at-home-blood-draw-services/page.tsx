@@ -38,7 +38,6 @@ export default function AtHomeBloodDrawServicesPage() {
       }
     },
     datePublished: '2024-01-01',
-    dateModified: new Date().toISOString(),
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${SITE_URL}/at-home-blood-draw-services`
@@ -62,7 +61,7 @@ export default function AtHomeBloodDrawServicesPage() {
         name: 'How much do at-home blood draw services cost?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'At-home blood draw services typically cost between $60-150 per visit, depending on location, services requested, and provider. Many insurance plans cover mobile phlebotomy when medically necessary. Medicare and Medicaid often provide coverage for homebound patients.'
+          text: 'At-home blood draw services typically cost between $60-150 per visit, depending on location, services requested, and provider. Laboratory testing and mobile collection may be billed separately. Ask your plan and the billing providers what is covered and what you would owe.'
         }
       },
       {
@@ -70,7 +69,7 @@ export default function AtHomeBloodDrawServicesPage() {
         name: 'Are at-home blood draws safe?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, at-home blood draws are safe when performed by certified professionals. Mobile phlebotomists maintain the same licensing, certification, and infection control standards as hospital-based phlebotomists. They use sterile equipment and follow strict safety protocols.'
+          text: 'Ask the provider about credentials, sterile supplies, infection control, and specimen handling.'
         }
       },
       {
@@ -286,9 +285,7 @@ export default function AtHomeBloodDrawServicesPage() {
               </div>
             </div>
             <p className="text-gray-700">
-              The entire process typically takes 15-30 minutes from arrival to departure. Most providers
-              offer same-day or next-day scheduling, with some offering emergency services for urgent
-              testing needs.
+              Ask the provider to confirm the visit length and appointment window.
             </p>
           </section>
 
@@ -314,15 +311,8 @@ export default function AtHomeBloodDrawServicesPage() {
             </div>
             <div className="prose max-w-none">
               <p className="text-gray-700 mb-4">
-                <strong>Insurance Coverage:</strong> Many insurance plans cover mobile phlebotomy when medically necessary.
-                This includes Medicare, Medicaid, and most private insurance plans. Coverage is typically available for:
+                <strong>Insurance coverage.</strong> Laboratory testing and mobile collection may be billed separately. Ask your plan and the billing providers what is covered and what you would owe.
               </p>
-              <ul className="list-disc list-inside text-gray-700 mb-6 space-y-1">
-                <li>Homebound patients</li>
-                <li>Elderly individuals with mobility limitations</li>
-                <li>Patients with chronic conditions requiring frequent monitoring</li>
-                <li>Individuals unable to travel to traditional labs</li>
-              </ul>
               <p className="text-gray-700">
                 <Link href="/mobile-phlebotomy-cost" className="text-primary-600 hover:text-primary-700 font-semibold">
                   View our detailed pricing guide →
@@ -515,7 +505,7 @@ export default function AtHomeBloodDrawServicesPage() {
           <section className="bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-lg p-8 text-center">
             <h2 className="text-2xl font-bold mb-4">Ready to Book Your At-Home Blood Draw?</h2>
             <p className="text-primary-100 mb-6">
-              Find certified mobile phlebotomists in your area and schedule your convenient at-home appointment today.
+              Browse mobile phlebotomy listings and confirm availability with the provider.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link

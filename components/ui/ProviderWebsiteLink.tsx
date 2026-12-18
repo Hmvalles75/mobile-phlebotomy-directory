@@ -1,6 +1,7 @@
 'use client'
 
 import { ga4 } from '@/lib/ga4'
+import { normalizeProviderWebsite } from '@/lib/providerWebsite'
 
 interface ProviderWebsiteLinkProps {
   website: string
@@ -35,6 +36,9 @@ export function ProviderWebsiteLink({
   className,
   children
 }: ProviderWebsiteLinkProps) {
+  const destination = normalizeProviderWebsite(website)
+  if (!destination) return null
+
   const handleClick = () => {
     // Determine source_page from current URL
     let sourcePage = 'unknown'
@@ -49,14 +53,14 @@ export function ProviderWebsiteLink({
     ga4.providerWebsiteClick({
       provider_id: providerId,
       provider_name: providerName,
-      url: website,
+      url: destination,
       source_page: sourcePage
     })
   }
 
   return (
     <a
-      href={website}
+      href={destination}
       target="_blank"
       rel="noopener noreferrer"
       className={className}

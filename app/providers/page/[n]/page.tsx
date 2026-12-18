@@ -26,8 +26,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const n = parseInt(params.n, 10)
   return {
-    title: `All Mobile Phlebotomy Providers — Page ${n} | Verified Directory`,
-    description: `Page ${n} of the verified mobile phlebotomy provider directory. Browse at-home blood draw services across the US.`,
+    title: `All Mobile Phlebotomy Providers — Page ${n} | Provider Directory`,
+    description: `Page ${n} of the mobile phlebotomy provider directory. Browse at-home blood draw services across the US.`,
     alternates: { canonical: `${SITE_URL}/providers/page/${n}` },
     robots: { index: true, follow: true },
   }

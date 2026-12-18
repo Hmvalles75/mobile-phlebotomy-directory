@@ -68,7 +68,7 @@ export default function MobilePhlebotomyCostFloridaPage() {
         '@type': 'Offer',
         name: 'Same-day or STAT draw',
         priceCurrency: 'USD',
-        description: 'Urgent collection, typically within a few hours. Usually carries a premium over a scheduled visit.'
+        description: 'Ask the provider whether they can meet the requested time and whether it changes the visit fee.'
       }
     ]
   }
@@ -245,7 +245,7 @@ export default function MobilePhlebotomyCostFloridaPage() {
               It helps to think of a mobile draw as two separate charges. The <strong>laboratory testing</strong> is normally billable to insurance in the ordinary way once a physician has ordered it. The <strong>collection fee</strong> &mdash; the part that pays for someone to come to you &mdash; is more often out of pocket, because it is a convenience rather than a clinical necessity.
             </p>
             <p className="text-gray-700 leading-relaxed">
-              The main exception is homebound patients. Medicare may cover in-home collection when a physician documents that leaving the house is not reasonable, and Florida Medicaid has provisions for similar cases. This varies by plan and by provider, so ask directly before booking rather than assuming either way.
+              Original Medicare has specific eligibility and billing rules for specimen collection and travel, including certain medically necessary collections from homebound patients. Confirm the arrangement with the laboratory before booking. Ask your Florida Medicaid plan about its separate requirements.
             </p>
           </section>
 

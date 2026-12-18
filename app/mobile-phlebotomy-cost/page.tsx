@@ -12,11 +12,11 @@ import { topMetroAreas } from '@/data/top-metros'
 // 7,849 impressions/90d at position 6 with only 0.41% CTR.
 export const metadata: Metadata = {
   title: 'Mobile Phlebotomy Cost: $75\u2013$150 Per Visit (2026 Prices)',
-  description: 'Mobile phlebotomy costs $75\u2013$150 per visit in 2026. Compare prices by state, see what Medicare covers ($0\u2013$25 for most patients), and 5 ways to pay less.',
+  description: 'Compare mobile phlebotomy visit costs and learn how to check coverage and separate laboratory fees.',
   keywords: 'mobile phlebotomy cost, at home blood draw cost, mobile blood draw price, home phlebotomy pricing, blood draw at home cost, mobile lab cost, traveling phlebotomist cost, at home blood work price, how much does mobile phlebotomy cost',
   openGraph: {
     title: 'Mobile Phlebotomy Cost: $75\u2013$150 Per Visit (2026 Prices)',
-    description: 'Mobile phlebotomy costs $75\u2013$150 per visit in 2026. Compare prices by state, see what Medicare covers ($0\u2013$25 for most patients), and 5 ways to pay less.',
+    description: 'Compare mobile phlebotomy visit costs and learn how to check coverage and separate laboratory fees.',
     type: 'article',
   }
 }
@@ -40,7 +40,7 @@ export default function MobilePhlebotomyCostPage() {
       url: `${SITE_URL}`
     },
     datePublished: '2024-01-01',
-    dateModified: '2026-06-18'
+    dateModified: '2026-12-18'
   }
 
   const pricingSchema = {
@@ -95,7 +95,7 @@ export default function MobilePhlebotomyCostPage() {
         name: 'Does insurance cover mobile phlebotomy?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, many insurance plans cover mobile phlebotomy when it is deemed medically necessary. Medicare covers mobile blood draws for homebound patients, with typical copays of $0-$25. Private insurance may cover it with pre-authorization, especially for patients with mobility limitations or chronic conditions requiring frequent monitoring. Medicaid coverage varies by state but often covers mobile services with little to no copay.'
+          text: 'Laboratory testing and mobile collection may be billed separately. Ask your plan and the billing providers what is covered and what you would owe.'
         }
       },
       {
@@ -111,7 +111,7 @@ export default function MobilePhlebotomyCostPage() {
         name: 'How do I find a mobile phlebotomist near me?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'You can find a mobile phlebotomist near you by searching the MobilePhlebotomy.org directory, which lists certified independent providers across the United States. You can also check with your doctor\'s office, local hospitals, or national services like Getlabs and Quest Mobile. When comparing providers, ask about their service area, pricing, credentials, and insurance acceptance.'
+          text: 'You can find a mobile phlebotomist near you by searching the MobilePhlebotomy.org directory, which lists independent provider listings across the United States. You can also check with your doctor\'s office, local hospitals, or national services like Getlabs and Quest Mobile. When comparing providers, ask about their service area, pricing, credentials, and insurance acceptance.'
         }
       },
       {
@@ -127,7 +127,7 @@ export default function MobilePhlebotomyCostPage() {
         name: 'Is mobile phlebotomy covered by Medicare?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, Medicare covers mobile phlebotomy for patients who are homebound or have difficulty traveling to a lab. Medicare Part B typically covers 80% of the approved amount after the deductible, resulting in a copay of $0-$25 for most patients. Your doctor must order the lab work and document medical necessity. Nursing home residents and post-hospitalization patients also qualify.'
+          text: 'Original Medicare has specific eligibility and billing rules for specimen collection and travel, including certain medically necessary collections from homebound patients. Confirm the arrangement with the laboratory before booking.'
         }
       },
       {
@@ -143,7 +143,7 @@ export default function MobilePhlebotomyCostPage() {
         name: 'Why is mobile phlebotomy more expensive than getting blood drawn at a lab?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'A walk-in lab draw is often $20–$50 (or free with insurance) because the patient covers all travel, parking, and wait time. Mobile phlebotomy is $75–$150 because the price includes a certified phlebotomist coming to your home, supplies, scheduling, and specimen drop-off at the lab. For homebound patients, immunocompromised individuals, families coordinating multiple draws at once, or anyone without transportation, the convenience premium is often worth it — and Medicare typically covers the cost for qualifying patients who are homebound or have documented mobility limitations.'
+          text: 'Ask the lab and mobile provider for separate estimates. A home visit can include collection and travel fees in addition to the cost of the tests.'
         }
       },
       {
@@ -207,7 +207,7 @@ export default function MobilePhlebotomyCostPage() {
                 <strong>Mobile phlebotomy typically costs $75–$150 per visit</strong> for the phlebotomist&apos;s service fee. Lab testing is billed separately by your lab.
               </p>
               <p className="text-lg text-gray-900 leading-relaxed">
-                Medicare and Medicaid patients often pay <strong>$0–$25</strong> when a doctor orders the draw and documents medical necessity.
+                Laboratory testing and mobile collection may be billed separately. Ask your plan and the billing providers what is covered and what you would owe.
               </p>
             </div>
             <div className="mt-6">
@@ -411,24 +411,22 @@ export default function MobilePhlebotomyCostPage() {
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">Medicare Coverage</h3>
                 <p className="text-gray-700 mb-3">
-                  <strong>Medicare covers mobile phlebotomy for homebound patients.</strong> Part B pays 80% of the approved amount after the annual deductible, leaving most patients with a $0–$25 copay. Your doctor must order the lab work and document that you are homebound or have difficulty traveling to a lab facility.
+                  Original Medicare has specific eligibility and billing rules for specimen collection and travel, including certain medically necessary collections from homebound patients. Confirm the arrangement with the laboratory before booking.
                 </p>
-                <p className="text-sm text-gray-600">
-                  Qualifying situations: mobility limitations, post-surgery recovery, chronic illness requiring frequent monitoring, nursing home or assisted living residents.
-                </p>
+
               </div>
 
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">Medicaid Coverage</h3>
                 <p className="text-gray-700 mb-3">
-                  <strong>Medicaid typically covers mobile phlebotomy with little to no copay ($0–$15).</strong> Coverage varies by state, but most state Medicaid programs cover mobile lab services when ordered by a physician. You must use a Medicaid-approved provider.
+                  Ask your state Medicaid program or managed care plan about the collection fee, participating providers, and any prior authorization.
                 </p>
               </div>
 
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">Private Insurance</h3>
                 <p className="text-gray-700 mb-3">
-                  <strong>Private insurance may cover mobile phlebotomy with pre-authorization.</strong> Typical copays range from $10–$50. Coverage is more likely when the service is for disability accommodations, high-risk pregnancy monitoring, or chronic condition management. Check if the mobile phlebotomist is in your provider network before booking.
+                  Ask your plan whether the provider participates, whether the mobile visit is covered, and whether prior authorization applies.
                 </p>
               </div>
 

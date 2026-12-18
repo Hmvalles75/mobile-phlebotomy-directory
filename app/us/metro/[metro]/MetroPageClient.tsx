@@ -228,7 +228,7 @@ export default function MetroPageClient({ params, initialProviders, initialGroup
               </div>
               <div className="flex items-center space-x-2">
                 <span className="text-primary-200">✓</span>
-                <span>Licensed & insured</span>
+                <span>Independent provider listings</span>
               </div>
             </div>
           </div>
@@ -295,7 +295,7 @@ export default function MetroPageClient({ params, initialProviders, initialGroup
               Mobile phlebotomists serve patients throughout the {metro.city} metropolitan area, bringing lab collection services directly to homes, offices, and assisted living facilities. Rather than traveling to a draw station and waiting, residents of {metro.city} can schedule a licensed phlebotomist to visit at a convenient time and location.
             </p>
             <p className="text-gray-700 leading-relaxed">
-              This directory lists independent mobile phlebotomy providers operating in the {metro.city} area. Listings with the Verified badge have confirmed their details with us; others come from public records. Confirm credentials, insurance acceptance, and pricing directly with any provider before booking an appointment.
+              This directory lists independent mobile phlebotomy providers operating in the {metro.city} area. Contact directory-listed providers directly, or submit a referral request. Requests go only to eligible providers who match the request. Confirm timing with the provider. Confirm credentials, insurance acceptance, and pricing directly with any provider before booking an appointment.
             </p>
           </div>
 
@@ -342,8 +342,8 @@ export default function MetroPageClient({ params, initialProviders, initialGroup
               </p>
               <ul className="list-disc pl-6 space-y-2 text-gray-700">
                 <li>Most services require a valid lab requisition from a physician or other authorized healthcare provider.</li>
-                <li>Medicare and some private plans may cover in-home draws for homebound patients or those meeting specific medical criteria in {metro.city}.</li>
-                <li>Many mobile phlebotomy services operate on a cash-pay basis for the visit fee, even when the lab itself is in-network with your insurance.</li>
+                <li>Ask the plan and lab whether specimen collection and travel are covered separately.</li>
+                <li>Ask the provider whether the visit has a separate fee.</li>
               </ul>
               <p className="text-sm text-gray-600 italic">
                 Before scheduling, verify coverage details with both your insurance carrier and the laboratory named on your requisition to understand any copays, deductibles, or home-visit restrictions.
@@ -383,7 +383,7 @@ export default function MetroPageClient({ params, initialProviders, initialGroup
                   </h2>
                 </div>
                 <p className="text-gray-700 font-medium">
-                  Premium providers with verified credentials and enhanced visibility
+                  Providers with paid featured placement
                 </p>
               </div>
               <div className="divide-y divide-gray-200">
@@ -831,7 +831,7 @@ export default function MetroPageClient({ params, initialProviders, initialGroup
                     </h4>
                     <p className="text-sm text-gray-600">
                       Services typically range from {metro.localInfo?.avgCost || '$60-120'} per visit.
-                      Many providers accept insurance which may cover the cost.
+                      Confirm lab coverage and visit fees separately.
                     </p>
                   </div>
                   <div>
@@ -850,7 +850,7 @@ export default function MetroPageClient({ params, initialProviders, initialGroup
                     </h4>
                     <p className="text-sm text-gray-600">
                       Most providers offer {metro.localInfo?.typicalWaitTime || '24-48 hour'} scheduling,
-                      with some offering same-day service for urgent needs.
+                      depending on your ZIP and the provider?s schedule.
                     </p>
                   </div>
                 </div>
@@ -1045,8 +1045,7 @@ export default function MetroPageClient({ params, initialProviders, initialGroup
 
             <p>
               Mobile phlebotomy services in {metro.city} typically cost between {metro.localInfo?.avgCost || '$60-120'} per visit,
-              with many providers accepting insurance coverage. Appointments are usually available within {metro.localInfo?.typicalWaitTime || '24-48 hours'},
-              and some providers offer same-day service for urgent needs.
+              depending on the provider and the service. Confirm fees and scheduling directly.
             </p>
 
             {metro.majorHospitals && metro.majorHospitals.length > 0 && (
@@ -1069,7 +1068,7 @@ export default function MetroPageClient({ params, initialProviders, initialGroup
               Zip Codes Served in {metro.city}
             </h3>
             <p className="text-sm">
-              Mobile phlebotomy services are available in all {metro.city} zip codes including: {metro.zipCodes.join(', ')},
+              Check coverage for your ZIP code in {metro.city}, including: {metro.zipCodes.join(', ')},
               and surrounding areas.
             </p>
           </div>

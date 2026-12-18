@@ -60,7 +60,7 @@ export default function MobileBloodDrawNearMePage() {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: 'Mobile Blood Draw Near Me - Find Local At-Home Services',
-    description: 'Find mobile blood draw services near you. Search 1000+ certified phlebotomists offering at-home blood collection in your area. Same-day appointments available.',
+    description: 'Browse mobile blood draw listings by location and confirm coverage and appointment timing with the provider.',
     url: `${SITE_URL}/mobile-blood-draw-near-me`,
     mainEntity: {
       '@type': 'SearchAction',
@@ -88,7 +88,7 @@ export default function MobileBloodDrawNearMePage() {
             </h1>
             <p className="text-xl md:text-2xl text-blue-100 mb-8">
               Find certified mobile phlebotomists in your area. At-home blood collection services
-              available same-day with professional, licensed providers.
+              with independent providers. Check coverage and timing for your location.
             </p>
 
             {/* Location-based search */}
@@ -145,7 +145,7 @@ export default function MobileBloodDrawNearMePage() {
               </div>
               <div className="bg-white/10 rounded-lg p-4">
                 <div className="text-2xl font-bold">24hrs</div>
-                <div className="text-sm text-blue-100">Same-day Service</div>
+                <div className="text-sm text-blue-100">Request a Visit</div>
               </div>
               <div className="bg-white/10 rounded-lg p-4">
                 <div className="text-2xl font-bold">$60+</div>
@@ -257,7 +257,7 @@ export default function MobileBloodDrawNearMePage() {
                 </div>
                 <div className="text-xs text-gray-600 space-y-1">
                   <div>💰 {metro.localInfo?.avgCost || '$60-120'}</div>
-                  <div>⏱️ {metro.localInfo?.typicalWaitTime || 'Same day'}</div>
+                  <div>⏱️ Confirm timing with the provider</div>
                   <div>📍 #{metro.rank} metro area</div>
                 </div>
               </Link>
@@ -339,8 +339,7 @@ export default function MobileBloodDrawNearMePage() {
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">Time Saving</h3>
                 <p className="text-gray-600">
-                  15-30 minute appointments with no wait time. Many providers offer
-                  same-day and next-day scheduling for urgent needs.
+                  Ask the provider for their next available appointment and the expected visit length.
                 </p>
               </div>
 
@@ -350,8 +349,7 @@ export default function MobileBloodDrawNearMePage() {
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">Professional</h3>
                 <p className="text-gray-600">
-                  All mobile phlebotomists are certified, licensed, and insured professionals
-                  who maintain the same standards as hospital-based services.
+                  Check credentials, insurance, and specimen handling directly with the provider.
                 </p>
               </div>
             </div>
@@ -373,7 +371,7 @@ export default function MobileBloodDrawNearMePage() {
                   How do I find mobile blood draw services near me?
                 </h3>
                 <p className="text-gray-700">
-                  Use our search tool above to enter your location and find certified providers in your area.
+                  Use our search tool above to enter your location and find provider listings in your area.
                   You can also browse by state or metro area to see all available options near you.
                 </p>
               </div>
@@ -384,7 +382,7 @@ export default function MobileBloodDrawNearMePage() {
                 </h3>
                 <p className="text-gray-700">
                   Mobile blood draw services typically cost $60-150 per visit, depending on your location
-                  and the complexity of tests. Many insurance plans cover these services when medically necessary.
+                  and the service requested. Confirm the visit fee and laboratory charges separately.
                   <Link href="/mobile-phlebotomy-cost" className="text-blue-600 hover:text-blue-700 ml-1">
                     View detailed pricing →
                   </Link>
@@ -396,9 +394,7 @@ export default function MobileBloodDrawNearMePage() {
                   How quickly can I get an appointment?
                 </h3>
                 <p className="text-gray-700">
-                  Many mobile phlebotomy providers offer same-day or next-day appointments.
-                  Some providers also offer emergency services for urgent testing needs.
-                  Availability varies by provider and location.
+                  Availability varies by ZIP and provider. Confirm the appointment directly.
                 </p>
               </div>
 

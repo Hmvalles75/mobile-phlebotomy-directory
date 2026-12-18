@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "test:seo-phase1": "tsx --test scripts/test-seo-phase1.ts",
     "import:csv": "tsx scripts/import-csv.ts",
     "seed:places": "tsx scripts/seed/from-places.ts",
     "seed:yelp": "tsx scripts/seed/from-yelp.ts",

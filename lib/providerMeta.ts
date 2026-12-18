@@ -86,13 +86,12 @@ export function buildFallbackDescription(p: MetaInput): string {
   const offered = joinList([lead, ...extra])
   const lang = languageClause(p.languages)
   const radius = p.serviceRadiusMiles && p.serviceRadiusMiles >= 10 ? `within ${p.serviceRadiusMiles} miles` : null
-  const verified = p.status === 'VERIFIED'
 
   const templates: string[] = [
-    `${capitalise(offered)}${where ? ` in ${where}` : ''} from ${name}. ${verified ? 'Verified mobile phlebotomist who comes' : 'A mobile phlebotomist who comes'} to your home, office or facility${radius ? ` ${radius}` : ''}.${lang ? ` ${capitalise(lang)}.` : ''}`,
-    `${name} brings ${offered} to your door${where ? ` across ${where}` : ''}${radius ? ` and ${radius}` : ''}. Doctor-ordered lab work collected where you are${verified ? ', by a verified provider' : ''}.${lang ? ` ${capitalise(lang)}.` : ''}`,
-    `Need a blood draw at home${where ? ` in ${where}` : ''}? ${name} provides ${offered}${radius ? ` ${radius}` : ''}, with the same care you would get at a lab.${verified ? ' Verified provider.' : ''}${lang ? ` ${capitalise(lang)}.` : ''}`,
-    `${where ? `${where} mobile phlebotomy` : 'Mobile phlebotomy'} by ${name}: ${offered}, collected at your home, office or care facility${radius ? ` ${radius}` : ''}.${verified ? ' Verified provider.' : ''}${lang ? ` ${capitalise(lang)}.` : ''}`,
+    `${capitalise(offered)}${where ? ` in ${where}` : ''} from ${name}. A mobile phlebotomy listing for visits to your home, office or facility${radius ? ` ${radius}` : ''}.${lang ? ` ${capitalise(lang)}.` : ''}`,
+    `${name} brings ${offered} to your door${where ? ` across ${where}` : ''}${radius ? ` and ${radius}` : ''}. Doctor-ordered lab work collected where you are.${lang ? ` ${capitalise(lang)}.` : ''}`,
+    `Need a blood draw at home${where ? ` in ${where}` : ''}? ${name} provides ${offered}${radius ? ` ${radius}` : ''}.${lang ? ` ${capitalise(lang)}.` : ''}`,
+    `${where ? `${where} mobile phlebotomy` : 'Mobile phlebotomy'} by ${name}: ${offered}, collected at your home, office or care facility${radius ? ` ${radius}` : ''}.${lang ? ` ${capitalise(lang)}.` : ''}`,
   ]
   const start = hash(p.slug) % templates.length
   for (let i = 0; i < templates.length; i++) {
@@ -109,7 +108,7 @@ function trim(s: string): string {
 
 const THIN_TAILS = [
   'Doctor-ordered lab work collected at your home, office or facility.',
-  'Licensed and insured, and we come to you.',
+  'Confirm coverage and scheduling with the provider.',
   'Your draw, on your schedule, at your location.',
 ]
 

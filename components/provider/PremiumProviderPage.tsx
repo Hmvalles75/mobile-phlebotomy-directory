@@ -114,10 +114,10 @@ export default function PremiumProviderPage({
 
   // Trust signals (defaults — can be made configurable per provider later)
   const trustSignals = [
-    { icon: Shield, title: 'Licensed & Insured', description: 'Fully licensed professionals with comprehensive liability coverage' },
-    { icon: CheckCircle, title: 'Background Checked', description: 'All staff undergo thorough background screening and credential verification' },
-    { icon: Clock, title: 'Flexible Scheduling', description: 'Same-day and next-day appointments available, including evenings and weekends' },
-    { icon: FileCheck, title: 'HIPAA Compliant', description: 'Your medical information is protected under strict HIPAA privacy standards' },
+    { icon: Shield, title: 'Credentials', description: 'Ask the provider about credentials and liability coverage.' },
+    { icon: CheckCircle, title: 'Service Area', description: 'Confirm that the provider travels to your ZIP.' },
+    { icon: Clock, title: 'Scheduling', description: 'Confirm the appointment window directly with the provider.' },
+    { icon: FileCheck, title: 'Lab Orders', description: 'Ask which requisitions and specimen kits the provider can handle.' },
   ]
 
   // Provider-supplied testimonials are stored as a JSON string in
@@ -568,7 +568,9 @@ export default function PremiumProviderPage({
                   Ready to book your appointment?
                 </h2>
                 <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                  Request a mobile phlebotomy visit today. Most appointments available same-day or next-day.
+                  {provider.referralEnabled
+                    ? 'This provider can receive matching referral requests. Confirm availability directly.'
+                    : 'This is a directory listing. Contact the provider directly for services and availability.'}
                 </p>
 
                 <div className="space-y-4 mb-8">

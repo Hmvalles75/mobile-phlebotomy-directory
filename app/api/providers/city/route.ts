@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { cityQuerySchema, validateInput, sanitizeString } from '@/lib/validation'
 import { getProvidersByCity, getAllProvidersForCity } from '@/lib/providers-city'
+import { ProviderDirectoryUnavailable } from '@/lib/providers-db'
 
 export const dynamic = 'force-dynamic'
 
@@ -52,6 +53,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(providers)
     }
   } catch (error) {
+    if (error instanceof ProviderDirectoryUnavailable) {
+      return NextResponse.json({ error: error.message }, { status: 503 })
+    }
     console.error('Error in city providers API:', error)
     return NextResponse.json(
       { error: 'Internal server error' },

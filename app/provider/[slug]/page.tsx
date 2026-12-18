@@ -150,7 +150,7 @@ function buildPremiumMetaDescription(name: string, city: string | undefined, sta
   const where = city ? `${city}, ${state}` : state || 'your area'
   const lead = `${name.trim()}: mobile phlebotomy in ${where}.`
   const highlights = serviceHighlights(services, 3).filter(h => h !== 'at-home blood draws')
-  const tail = ' Licensed, insured, we come to you.'
+  const tail = ' Confirm coverage and scheduling directly with the provider.'
   let out = lead
   for (let n = Math.min(2, highlights.length); n >= 1; n--) {
     const candidate = `${lead} At-home blood draws, ${highlights.slice(0, n).join(', ')}.${tail}`
@@ -420,7 +420,7 @@ export default async function ProviderDetailPage({ params }: PageProps) {
                   <div className="mb-3">
                     <span
                       className="inline-flex items-center gap-1 rounded-full border border-amber-400 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white"
-                      title="Founding Partners are early premium providers with prioritized visibility and direct lead access."
+                      title="Founding Partner is a paid listing tier."
                       aria-label="Founding Partner Premium Provider"
                     >
                       <svg className="h-3.5 w-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -441,6 +441,19 @@ export default async function ProviderDetailPage({ params }: PageProps) {
                     </div>
                   )}
                 </div>
+
+                {!provider.isFixedSite && (
+                  <p className="mb-3 text-sm text-gray-700">
+                    {provider.referralEnabled
+                      ? 'Accepts referral requests through this site when the request matches. Confirm appointment availability with the provider.'
+                      : 'Directory listing. Contact the provider directly to confirm services and availability.'}
+                  </p>
+                )}
+                {isVerified && (
+                  <p className="mb-3 text-xs text-gray-600">
+                    Platform Verified is a listing status. Ask the provider about their credentials and insurance.
+                  </p>
+                )}
 
                 {/* Additional Badges */}
                 <div className="flex items-center gap-2 mb-3 flex-wrap">

@@ -190,7 +190,7 @@ function RequestBloodDrawForm() {
               Request Received!
             </h1>
             <p className="text-gray-700 text-lg mb-6">
-              Thank you for your request. We&apos;re connecting you with certified mobile phlebotomists in your area.
+              Thank you for your request. A provider may contact you if they can take it.
             </p>
             {statusUrl && (
               <p className="mb-6">
@@ -247,7 +247,7 @@ function RequestBloodDrawForm() {
               Request a Mobile Blood Draw
             </h1>
             <p className="text-gray-600 mb-8">
-              Fill out the form below and we&apos;ll connect you with certified mobile phlebotomists in your area.
+              Submit a request for eligible providers in your area. Providers confirm service and timing directly.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -497,7 +497,7 @@ function RequestBloodDrawForm() {
                       required
                     >
                       <option value="STANDARD">Standard (within 24-48 hours)</option>
-                      <option value="STAT">STAT (same-day or urgent)</option>
+                      <option value="STAT">Urgent (preferred timing)</option>
                     </select>
                   </div>
 
@@ -549,7 +549,7 @@ function RequestBloodDrawForm() {
                   </h3>
                   <p className="text-blue-800 text-sm mb-3">
                     We have {coverageData.providerCount} provider{coverageData.providerCount !== 1 ? 's' : ''} listed in {formData.state.toUpperCase()}, and we can&apos;t promise coverage at your address.
-                    For guaranteed same-day or next-day service, you may want to check our trusted nationwide partner.
+                    You can also check the partner site and confirm availability there.
                   </p>
                   <a
                     href={coverageData.affiliateUrl}
@@ -602,7 +602,7 @@ function RequestBloodDrawForm() {
 
 export default function RequestBloodDrawPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-gray-50 flex items-center justify-center">Loading...</div>}>
+    <Suspense fallback={<main className="container mx-auto max-w-2xl px-4 py-12"><h1 className="text-3xl font-bold">Request an At-Home Blood Draw</h1><p className="mt-3">Loading the request form...</p></main>}>
       <RequestBloodDrawForm />
     </Suspense>
   )

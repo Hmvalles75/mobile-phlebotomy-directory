@@ -154,7 +154,7 @@ export default function CityPageClient({ params, initialProviders, initialGroupe
                   Don&apos;t have providers listed in {cityName}? No problem.
                 </p>
                 <p className="text-gray-600">
-                  Submit your request and we&apos;ll personally connect you with licensed mobile phlebotomists who serve your area.
+                  Contact directory-listed providers directly, or submit a referral request. Requests go only to eligible providers who match the request. Confirm timing with the provider.
                 </p>
               </div>
 
@@ -248,9 +248,9 @@ export default function CityPageClient({ params, initialProviders, initialGroupe
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-3">Professional Service</h3>
                   <ul className="space-y-2 text-gray-600">
-                    <li>• Licensed phlebotomists</li>
+                    <li>• Ask about provider credentials</li>
                     <li>• Same accuracy as traditional labs</li>
-                    <li>• Insurance often accepted</li>
+                    <li>• Ask about payment before scheduling</li>
                     <li>• HIPAA compliant</li>
                   </ul>
                 </div>
@@ -283,20 +283,20 @@ export default function CityPageClient({ params, initialProviders, initialGroupe
             </h1>
             <p className="text-xl text-primary-100 mb-6">
               Find certified mobile phlebotomists for at-home blood draws and lab collections in {cityName}.
-              Licensed, insured, and professional services available 7 days a week.
+              Contact directory-listed providers directly, or submit a referral request. Requests go only to eligible providers who match the request. Confirm timing with the provider.
             </p>
             <div className="flex flex-wrap gap-4 text-sm">
               <div className="flex items-center space-x-2">
                 <span className="text-primary-200">✓</span>
-                <span>Same-day appointments</span>
+                <span>Confirm appointment timing</span>
               </div>
               <div className="flex items-center space-x-2">
                 <span className="text-primary-200">✓</span>
-                <span>Licensed professionals</span>
+                <span>Independent providers</span>
               </div>
               <div className="flex items-center space-x-2">
                 <span className="text-primary-200">✓</span>
-                <span>Insured & bonded</span>
+                <span>Ask about credentials and insurance</span>
               </div>
               <div className="flex items-center space-x-2">
                 <span className="text-primary-200">✓</span>
@@ -352,7 +352,7 @@ export default function CityPageClient({ params, initialProviders, initialGroupe
                 it. Regional providers get their own section below. */}
             {localCount > 0 && (
               <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                {localCount} Provider{localCount !== 1 ? 's' : ''} Available in {cityName}
+                {localCount} Provider{localCount !== 1 ? 's' : ''} Listed for {cityName}
               </h2>
             )}
             <div className="text-sm text-gray-600 mb-2">
@@ -364,13 +364,13 @@ export default function CityPageClient({ params, initialProviders, initialGroupe
               )}
               {regionalCount > 0 && (
                 <span className="mr-4">
-                  <span className="font-medium text-blue-700">{regionalCount}</span> also travel here
+                  <span className="font-medium text-blue-700">{regionalCount}</span> based nearby
                 </span>
               )}
             </div>
             {localCount > 0 && (
               <p className="text-gray-600">
-                Professional mobile phlebotomy services available in your area
+                Browse providers and confirm your ZIP directly
               </p>
             )}
           </div>
@@ -416,7 +416,7 @@ export default function CityPageClient({ params, initialProviders, initialGroupe
                   are visually distinct without duplicating the card markup. */}
               {idx === localCount && regionalCount > 0 && (
                 <div className={localCount > 0 ? 'pt-6 border-t border-gray-200' : ''}>
-                  <h3 className="text-xl font-bold text-gray-900">Also travel to {cityName}</h3>
+                  <h3 className="text-xl font-bold text-gray-900">Nearby listings</h3>
                   <p className="text-sm text-gray-600 mt-1">
                     Within 100 miles, but {cityName} isn&apos;t inside their listed service
                     area. They may still take the appointment.
@@ -516,8 +516,13 @@ export default function CityPageClient({ params, initialProviders, initialGroupe
                         'bg-blue-100 text-blue-800'
                       }`}
                     >
-                      {providerType === 'local' ? '📍 Serves This Area' : '🚗 Travels Here'}
+                      {providerType === 'local' ? '📍 Listed for this area' : '🚗 Nearby listing'}
                     </span>
+                    {provider.referralEnabled !== undefined && (
+                      <span className="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-800">
+                        {provider.referralEnabled ? 'Accepts referral requests' : 'Directory listing'}
+                      </span>
+                    )}
                     {provider.badges?.map((badge) => (
                       <span
                         key={badge}
@@ -616,7 +621,7 @@ export default function CityPageClient({ params, initialProviders, initialGroupe
                 <li>• Skip the wait at traditional labs</li>
                 <li>• Comfortable home environment</li>
                 <li>• Flexible scheduling around your needs</li>
-                <li>• Professional, licensed phlebotomists</li>
+                <li>• Independent mobile phlebotomy providers</li>
                 <li>• Same accuracy as traditional lab draws</li>
               </ul>
             </div>
@@ -627,7 +632,7 @@ export default function CityPageClient({ params, initialProviders, initialGroupe
                 <li>• Quick 15-30 minute appointments</li>
                 <li>• Professional, sterile equipment</li>
                 <li>• Results sent directly to your doctor</li>
-                <li>• Insurance often covers services</li>
+                <li>• Ask about insurance and visit fees</li>
                 <li>• Follow-up support if needed</li>
               </ul>
             </div>

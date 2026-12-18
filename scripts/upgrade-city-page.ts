@@ -203,7 +203,7 @@ function generatePageContent(data: CityData): string {
     '@context': 'https://schema.org',
     '@type': 'MedicalBusiness',
     name: `Mobile Phlebotomy in ${name}, ${state}`,
-    description: `Directory of vetted mobile phlebotomists serving ${name}, ${stateName} and surrounding areas.`,
+    description: `Directory of mobile phlebotomy listings for ${name}, ${stateName} and surrounding areas.`,
     url: `${SITE_URL}/us/${stateSlug(state)}/${slug}`,
     areaServed: {
       '@type': 'City',
@@ -212,45 +212,6 @@ function generatePageContent(data: CityData): string {
     },
     priceRange,
     medicalSpecialty: 'Phlebotomy',
-  })
-
-  const faqSchema = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: `How much does mobile phlebotomy cost in ${name}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Mobile phlebotomy in ${name}, ${state} typically costs ${priceRange} per visit for the phlebotomist's service fee. Independent providers usually charge less than national services like Quest Mobile ($79) or NPPN ($99). Lab processing fees are billed separately by your lab. Medicare and Medicaid patients in ${stateName} typically pay $0–$25 when the draw is medically necessary and ordered by a physician.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `How fast can I get a mobile phlebotomist in ${name}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Most ${name}-area providers offer same-day or next-day appointments, especially for morning routine draws. STAT (urgent) draws are typically available within 2–4 hours for an added fee. Weekend and evening appointments are available from many independent providers. Confirm availability when you contact the provider${showCount ? ` — our directory lists ${providerCount} ${providerNoun} serving the ${name} area` : ''}.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `Do mobile phlebotomists in ${name} accept insurance?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Many mobile phlebotomists in ${name}, ${state} accept insurance, including Medicare Part B for homebound patients (typical copay $0–$25), state Medicaid programs, and major private insurance plans (often with pre-authorization). Independent providers usually also accept HSA, FSA, and competitive self-pay rates. Confirm insurance acceptance directly with the provider before booking.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `Which labs do ${name} mobile phlebotomists work with?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Most ${name}-area mobile phlebotomists routinely drop off specimens at LabCorp and Quest Diagnostics patient service centers. Many also deliver to hospital-affiliated labs and specialty labs when your physician's order specifies a particular lab. Confirm your provider can route to your preferred lab before booking.`,
-        },
-      },
-    ],
   })
 
   const breadcrumbSchema = JSON.stringify({
@@ -276,6 +237,7 @@ function generatePageContent(data: CityData): string {
 
   return `import type { Metadata } from 'next'
 import CityPage from '@/app/us/[state]/[city]/page'
+import { buildLocationFaq } from '@/lib/seo/locationFaq'
 import { CITY_LONGFORM } from '@/data/city-longform'
 import { getProvidersForCity, getNearbyCities } from '@/lib/seo/internalLinks'
 import ProvidersInCity from '@/components/seo/ProvidersInCity'
@@ -316,7 +278,7 @@ export const metadata: Metadata = {
 
 const localBusinessSchema = ${localBusinessSchema}
 
-const faqSchema = ${faqSchema}
+const faqSchema = buildLocationFaq(CITY_NAME)
 
 const breadcrumbSchema = ${breadcrumbSchema}
 

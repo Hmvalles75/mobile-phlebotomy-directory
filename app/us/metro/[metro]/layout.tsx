@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: { metro: string } }
   }
 
   const title = `Mobile Phlebotomy ${metro.city}, ${metro.stateAbbr} | At-Home Blood Draw Services (2026)`
-  const description = `Find certified mobile phlebotomists serving ${metro.city} and surrounding areas. At-home blood draws with same-day availability.`
+  const description = `Browse mobile phlebotomy listings around ${metro.city}. Confirm service coverage and scheduling with the provider.`
 
   // Cross-canonical to the city page rather than self-canonical. These pages
   // previously inherited the root `canonical: '/'` and disclaimed themselves to

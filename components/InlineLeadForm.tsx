@@ -157,7 +157,7 @@ export default function InlineLeadForm({ city, state, variant = 'card' }: Inline
         <p className="text-gray-600 text-sm">
           {isNoResults
             ? "Submit your info and we'll match you with a provider in your area — usually within a few hours."
-            : "Fill out this quick form and a licensed phlebotomist will contact you to schedule."
+            : "Submit a request for eligible providers in your area. A provider who can take the request may contact you."
           }
         </p>
       </div>

@@ -48,7 +48,7 @@ import type { GroupedCityProviders } from './cityGeography'
  */
 export const getAllProvidersCached = unstable_cache(
   () => getAllProviders(),
-  ['all-providers'],
+  ['all-providers-v2'],
   { revalidate: SEO_CACHE_TTL_SECONDS, tags: ['internal-links'] },
 )
 
@@ -65,7 +65,7 @@ export async function computeProvidersByCity(
  */
 export const getProvidersByCity = unstable_cache(
   computeProvidersByCity,
-  ['providers-by-city'],
+  ['providers-by-city-v2'],
   { revalidate: SEO_CACHE_TTL_SECONDS, tags: ['internal-links'] },
 )
 

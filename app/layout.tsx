@@ -13,7 +13,7 @@ export const metadata = {
     default: 'Mobile Phlebotomy Near You | At-Home Blood Draw Directory (Updated 2026)',
     template: '%s | MobilePhlebotomy.org'
   },
-  description: 'Find certified mobile phlebotomists in your area today! Book same-day at-home blood draws. 500+ verified providers nationwide. Insurance accepted. Compare prices & reviews.',
+  description: 'Browse mobile phlebotomy listings or request an at-home blood draw. Referral coverage and appointment availability vary by location.',
   keywords: 'mobile phlebotomy, at-home blood draw, mobile lab services, home blood test, phlebotomist near me',
   authors: [{ name: 'MobilePhlebotomy.org' }],
   metadataBase: new URL(SITE_URL),
@@ -36,12 +36,12 @@ export const metadata = {
     url: '/',
     siteName: 'MobilePhlebotomy.org',
     title: 'Mobile Phlebotomy Near You | At-Home Blood Draw Directory (Updated 2026)',
-    description: 'Find certified mobile phlebotomists in your area today! Book same-day at-home blood draws. 500+ verified providers nationwide. Insurance accepted. Compare prices & reviews.',
+    description: 'Browse mobile phlebotomy listings or request an at-home blood draw. Referral coverage and appointment availability vary by location.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Mobile Phlebotomy Near You | At-Home Blood Draw Directory (Updated 2026)',
-    description: 'Find certified mobile phlebotomists in your area today! Book same-day at-home blood draws. 500+ verified providers nationwide. Insurance accepted. Compare prices & reviews.',
+    description: 'Browse mobile phlebotomy listings or request an at-home blood draw. Referral coverage and appointment availability vary by location.',
   },
   robots: {
     index: true,
@@ -67,7 +67,7 @@ export default function RootLayout({
     "name": "MobilePhlebotomy.org",
     "url": SITE_URL,
     "logo": absoluteUrl("/logo-new.png"),
-    "description": "A national directory of mobile phlebotomy services. Find certified, insured providers for at-home blood draws and lab collections near you.",
+    "description": "A national directory of mobile phlebotomy services. Browse provider listings for at-home blood draws and lab collections.",
     "foundingDate": "2024",
     "serviceType": "Medical Directory Service",
     "areaServed": {

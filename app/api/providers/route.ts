@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAllProviders, type EnrichedProvider } from '@/lib/providers-db'
+import { getAllProviders, ProviderDirectoryUnavailable, type EnrichedProvider } from '@/lib/providers-db'
 import { sanitizeString } from '@/lib/validation'
 import { normalizeState, normalizeCity, looksLikeState } from '@/lib/location-utils'
 
@@ -11,12 +11,6 @@ export async function GET(request: NextRequest) {
 
     // Load all providers (EnrichedProvider type)
     const allProviders = await getAllProviders()
-    if (!allProviders || allProviders.length === 0) {
-      return NextResponse.json(
-        { error: 'No providers available' },
-        { status: 503 }
-      )
-    }
 
     // Parse query parameters
     const featured = searchParams.get('featured')
@@ -167,6 +161,9 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(limitedProviders)
   } catch (error) {
+    if (error instanceof ProviderDirectoryUnavailable) {
+      return NextResponse.json({ error: error.message }, { status: 503 })
+    }
     console.error('Error in providers API:', error)
     return NextResponse.json(
       { error: 'Internal server error' },

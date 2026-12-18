@@ -164,15 +164,15 @@ export default function StatePageClient({ stateSlug, initialProviders }: StatePa
             </h1>
             <p className="text-xl text-primary-100 mb-6">
               Find certified mobile phlebotomists for at-home blood draws throughout {stateName}.
-              Professional, licensed providers available in your area.
+              Contact directory-listed providers directly, or submit a referral request. Requests go only to eligible providers who match the request. Confirm timing with the provider.
             </p>
             <div className="flex items-center space-x-4 text-primary-100">
               <div className="flex items-center">
                 <span className="font-semibold text-white">{providers.length}</span>
-                <span className="ml-2">providers available</span>
+                <span className="ml-2">providers listed</span>
               </div>
               <div>•</div>
-              <div>Licensed & Insured</div>
+              <div>Confirm credentials with the provider</div>
               <div>•</div>
               <div>HIPAA Compliant</div>
             </div>
@@ -225,7 +225,7 @@ export default function StatePageClient({ stateSlug, initialProviders }: StatePa
         <div className="max-w-4xl mx-auto mb-12">
           <div className="bg-white rounded-lg shadow-sm p-8 mb-6">
             <p className="text-gray-700 leading-relaxed">
-              Mobile phlebotomists come directly to your home, office, or care facility in {stateName} to collect lab samples. Instead of driving to a draw site and waiting in line, a licensed phlebotomist meets you where you are and delivers your samples to the lab.
+              Mobile phlebotomists come directly to your home, office, or care facility in {stateName} to collect lab samples. Instead of driving to a draw site and waiting in line, a mobile phlebotomist meets you where you are and delivers your samples to the lab.
             </p>
             {/* Verification disclaimer — collapsed to a small disclosure
                 rather than a prominent block. Same content, less visual weight. */}
@@ -235,7 +235,7 @@ export default function StatePageClient({ stateSlug, initialProviders }: StatePa
                 About verification on this directory
               </summary>
               <p className="mt-2 leading-relaxed">
-                Providers on MobilePhlebotomy.org are independent businesses. Listings with the Verified badge have confirmed their details with us; others are public listings. Confirm details directly with the provider before scheduling a visit.
+                Providers on MobilePhlebotomy.org are independent businesses. The Platform Verified badge reflects a listing status. Ask the provider about credentials and insurance. Confirm details directly with the provider before scheduling a visit.
               </p>
             </details>
           </div>
@@ -283,8 +283,8 @@ export default function StatePageClient({ stateSlug, initialProviders }: StatePa
               </p>
               <ul className="list-disc pl-6 space-y-2 text-gray-700">
                 <li>You almost always need a valid lab order from a doctor, nurse practitioner, or other approved provider.</li>
-                <li>Some plans and Medicare programs may cover home draws for homebound or high-risk patients in {stateName}.</li>
-                <li>Many independent mobile services are self-pay only for the visit fee, even if the lab accepts your insurance.</li>
+                <li>Ask your plan whether a mobile collection fee is covered separately from the lab tests.</li>
+                <li>Ask the mobile provider who bills for the visit fee.</li>
               </ul>
               <p className="text-sm text-gray-600 italic">
                 Always call your insurance and the lab listed on your order to confirm coverage, copays, and any home-draw rules before scheduling.
@@ -633,7 +633,7 @@ export default function StatePageClient({ stateSlug, initialProviders }: StatePa
                   </h2>
                 </div>
                 <p className="text-gray-700 font-medium">
-                  Premium providers with verified credentials and enhanced visibility
+                  Providers with paid featured placement
                 </p>
               </div>
               <div className="divide-y divide-gray-200">
@@ -931,7 +931,7 @@ export default function StatePageClient({ stateSlug, initialProviders }: StatePa
                           Premium Providers
                         </h3>
                         <p className="text-gray-600 text-sm mt-1">
-                          Enhanced listings with verified credentials in {stateName}
+                          Paid featured listings in {stateName}
                         </p>
                       </div>
                       <div className="divide-y divide-gray-200">
@@ -1053,7 +1053,7 @@ export default function StatePageClient({ stateSlug, initialProviders }: StatePa
                     All Providers
                   </h3>
                   <p className="text-gray-600 text-sm mt-1">
-                    Licensed mobile phlebotomy providers in {stateName}
+                    Mobile phlebotomy listings in {stateName}
                   </p>
                 </div>
                 <div className="divide-y divide-gray-200">
@@ -1156,15 +1156,15 @@ export default function StatePageClient({ stateSlug, initialProviders }: StatePa
                 <ul className="space-y-3 text-sm">
                   <li className="flex items-start">
                     <span className="text-primary-600 mr-2">✓</span>
-                    <span className="text-gray-600">Licensed professionals statewide</span>
+                    <span className="text-gray-600">Independent provider listings</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary-600 mr-2">✓</span>
-                    <span className="text-gray-600">Same-day appointments available</span>
+                    <span className="text-gray-600">Confirm appointment timing</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary-600 mr-2">✓</span>
-                    <span className="text-gray-600">Insurance accepted by most providers</span>
+                    <span className="text-gray-600">Confirm insurance and visit fees</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary-600 mr-2">✓</span>

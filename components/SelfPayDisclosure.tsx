@@ -17,8 +17,8 @@ export const VISIT_FEE_RANGE = '$75–$150'
 export function SelfPayDisclosure({ compact = false }: { compact?: boolean }) {
   return (
     <p className={compact ? 'text-xs text-gray-600 mb-2' : 'text-sm text-gray-700 mb-3'}>
-      <strong>Home blood draws are almost always self-pay.</strong> Your lab may bill your insurance for the tests, but the
-      phlebotomist&apos;s visit fee, usually {VISIT_FEE_RANGE}, is paid to them directly. Few mobile phlebotomists bill insurance.
+      <strong>Ask about the mobile visit fee before scheduling.</strong> Your lab may bill your insurance for the tests, but the
+      provider may charge separately for the visit. Ask the provider and your plan whether the visit is covered.
     </p>
   )
 }
@@ -27,7 +27,7 @@ export function InsuranceOnlyNote({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`mt-2 p-3 bg-amber-50 border border-amber-200 rounded-lg ${compact ? 'text-xs' : 'text-sm'} text-amber-900`}>
       If insurance has to pay for the visit itself, a home draw may not be the right fit. Your doctor&apos;s office or lab can
-      point you to a nearby patient service center, where insurance usually covers the draw. You can still send this
+      help you find a nearby patient service center and check coverage. You can still send this
       request, and the phlebotomist will tell you whether they bill your plan.
     </div>
   )

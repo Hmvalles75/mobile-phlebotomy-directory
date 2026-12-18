@@ -46,10 +46,10 @@ const topServices = [
 ]
 
 const trustBadges = [
-  'Licensed & Certified',
+  'Independent providers',
   'HIPAA Compliant',
-  'Insured Providers',
-  'Background Checked'
+  'Home visits',
+  'Request by ZIP'
 ]
 
 export default function HomePage() {
@@ -140,7 +140,7 @@ export default function HomePage() {
     '@type': 'WebSite',
     name: 'MobilePhlebotomy.org',
     url: SITE_URL,
-    description: 'Find certified mobile phlebotomy services near you. Professional at-home blood draws, lab collections, and mobile health services nationwide.',
+    description: 'Find mobile phlebotomy listings near you. Professional at-home blood draws, lab collections, and mobile health services nationwide.',
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -168,7 +168,7 @@ export default function HomePage() {
         name: 'Is mobile phlebotomy covered by insurance?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Many mobile phlebotomy services accept major insurance plans including Medicare, Medicaid, and private insurance. Coverage varies by provider and your specific plan. Most providers also accept HSA/FSA payments and offer competitive cash rates. Contact your chosen provider to verify coverage before scheduling.'
+          text: 'Lab testing and the mobile visit may be billed separately. Ask your insurer, laboratory, and mobile provider what each will cover or charge.'
         }
       },
       {
@@ -192,7 +192,7 @@ export default function HomePage() {
         name: 'Are mobile phlebotomists licensed and certified?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, all professional mobile phlebotomists must be licensed and certified. They complete specialized training programs and maintain current certifications through organizations like ASCP, NCA, or AMT. Our directory only includes verified, insured professionals who meet strict safety and quality standards.'
+          text: 'Ask the provider about their training, credentials, and insurance. A platform listing status does not verify those qualifications.'
         }
       },
       {
@@ -208,7 +208,7 @@ export default function HomePage() {
         name: 'Is at-home blood collection safe and sterile?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Absolutely. Mobile phlebotomists follow the same strict safety protocols as hospitals and clinics. They use sterile, single-use equipment and follow proper infection control procedures. All waste is disposed of safely according to medical regulations.'
+          text: 'Ask the provider about single-use supplies, infection control, and specimen handling before the visit.'
         }
       },
       {
@@ -216,7 +216,7 @@ export default function HomePage() {
         name: 'Can I get same-day blood draw service?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Many mobile phlebotomy providers offer same-day and next-day appointments, especially in major metropolitan areas. Emergency services may be available for urgent medical needs. Scheduling depends on provider availability and your location. Contact providers directly for fastest service.'
+          text: 'Appointment timing depends on your ZIP, the requested service, and the provider?s schedule. Confirm the date and time directly with the provider.'
         }
       }
     ]
@@ -253,7 +253,7 @@ export default function HomePage() {
 
               {/* Subhead */}
               <p className="text-xl lg:text-2xl text-white mb-4">
-                Same-day in-home blood draws. We come to you.
+                Request an in-home blood draw.
               </p>
 
               {/* Trust line */}
@@ -284,7 +284,7 @@ export default function HomePage() {
                 Professional <span className="text-primary-400">Mobile Phlebotomy & At-Home Blood Draws</span> Nationwide
               </h1>
               <p className="text-xl text-gray-100 mb-8 max-w-2xl mx-auto">
-                Skip the clinic. Licensed phlebotomists come to you for safe, convenient blood collection. Get matched with a certified provider in your area today.
+                Directory listings include providers you can contact directly. A referral request is sent only to eligible providers who match the request. The provider confirms appointment availability.
               </p>
 
               {/* ZIP Code Lead Segmentation Form */}
@@ -388,11 +388,11 @@ export default function HomePage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto">
               <div className="flex items-center justify-center gap-2 text-sm md:text-base">
                 <span className="text-green-600 text-xl">✅</span>
-                <span className="text-gray-700 font-medium">Licensed professionals</span>
+                <span className="text-gray-700 font-medium">Independent providers</span>
               </div>
               <div className="flex items-center justify-center gap-2 text-sm md:text-base">
                 <span className="text-blue-600 text-xl">🏥</span>
-                <span className="text-gray-700 font-medium">Insurance-friendly providers available</span>
+                <span className="text-gray-700 font-medium">Ask the provider about payment</span>
               </div>
               <div className="flex items-center justify-center gap-2 text-sm md:text-base">
                 <span className="text-purple-600 text-xl">🏠</span>
@@ -415,7 +415,7 @@ export default function HomePage() {
               How It Works
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Get matched with a certified mobile phlebotomist in 3 simple steps.
+              Browse listings or send a blood draw request.
               Safe, convenient, and professional.
             </p>
           </div>
@@ -438,8 +438,8 @@ export default function HomePage() {
               </div>
               <h3 className="text-xl font-semibold mb-2">Get Matched</h3>
               <p className="text-gray-600">
-                We connect you with a licensed, insured phlebotomist in your area.
-                Same-day and next-day appointments available.
+                A request can reach eligible providers in your area.
+                The provider confirms scheduling.
               </p>
             </div>
 
@@ -469,7 +469,7 @@ export default function HomePage() {
                   Request a Mobile Blood Draw
                 </button>
                 <p className="text-gray-600 text-sm mt-3">
-                  🏥 Licensed & insured professionals · Same-day appointments available
+                  Confirm appointment timing directly with the provider.
                 </p>
               </>
             )}
@@ -575,7 +575,7 @@ export default function HomePage() {
               Find Mobile Phlebotomy in Your State
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Licensed mobile phlebotomists available nationwide. Browse providers by state to find at-home blood draw services near you.
+              Browse mobile phlebotomy listings nationwide. Browse providers by state to find at-home blood draw services near you.
             </p>
           </div>
 
@@ -702,7 +702,7 @@ export default function HomePage() {
               Complete Provider Directory
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
-              Browse our full directory of certified mobile phlebotomy services. Filter by location, services, and availability to find the perfect provider for your needs.
+              Browse the directory by location and service. Confirm availability directly with the provider.
             </p>
             <Link
               href="/search"
@@ -792,7 +792,7 @@ export default function HomePage() {
               Find Mobile Phlebotomy by State
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Browse certified mobile blood draw services across all 50 states. Find licensed phlebotomists in your area.
+              Browse mobile blood draw listings by state.
             </p>
           </div>
 
@@ -935,10 +935,7 @@ export default function HomePage() {
                     Is mobile phlebotomy covered by insurance?
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed">
-                    Many mobile phlebotomy services accept major insurance plans including Medicare, 
-                    Medicaid, and private insurance. Coverage varies by provider and your specific plan. 
-                    Most providers also accept HSA/FSA payments and offer competitive cash rates. 
-                    Contact your chosen provider to verify coverage before scheduling.
+                    Lab testing and the mobile visit may be billed separately. Ask your insurer, laboratory, and mobile provider what each will cover or charge.
                   </p>
                 </div>
 
@@ -976,10 +973,7 @@ export default function HomePage() {
                     Are mobile phlebotomists licensed and certified?
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed">
-                    Yes, all professional mobile phlebotomists must be licensed and certified. 
-                    They complete specialized training programs and maintain current certifications 
-                    through organizations like ASCP, NCA, or AMT. Our directory only includes 
-                    verified, insured professionals who meet strict safety and quality standards.
+                    Ask the provider about their training, credentials, and insurance. A platform listing status does not verify those qualifications.
                   </p>
                 </div>
 
@@ -1000,10 +994,7 @@ export default function HomePage() {
                     Is at-home blood collection safe and sterile?
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed">
-                    Absolutely. Mobile phlebotomists follow the same strict safety protocols as 
-                    hospitals and clinics. They use sterile, single-use equipment and follow 
-                    proper infection control procedures. All waste is disposed of safely according 
-                    to medical regulations.
+                    Ask the provider about single-use supplies, infection control, and specimen handling before the visit.
                   </p>
                 </div>
 
@@ -1012,10 +1003,7 @@ export default function HomePage() {
                     Can I get same-day blood draw service?
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed">
-                    Many mobile phlebotomy providers offer same-day and next-day appointments, 
-                    especially in major metropolitan areas. Emergency services may be available 
-                    for urgent medical needs. Scheduling depends on provider availability and 
-                    your location. Contact providers directly for fastest service.
+                    Appointment timing depends on your ZIP, the requested service, and the provider?s schedule. Confirm the date and time directly with the provider.
                   </p>
                 </div>
               </div>
@@ -1026,13 +1014,13 @@ export default function HomePage() {
               <div className="bg-primary-50 rounded-lg p-8">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">
                   {isMarketLocked()
-                    ? `Need a Same-Day Blood Draw in ${MARKET_CONFIG.MARKET_NAME}?`
+                    ? `Need a Blood Draw in ${MARKET_CONFIG.MARKET_NAME}?`
                     : 'Ready to Schedule Your At-Home Blood Draw?'}
                 </h3>
                 <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
                   {isMarketLocked()
-                    ? "Enter your ZIP above. We'll connect you fast."
-                    : 'Find certified mobile phlebotomy services in your area. Our network includes licensed professionals available 7 days a week across all 50 states.'}
+                    ? "Enter your ZIP to request a draw."
+                    : 'Browse listings or submit a request. A provider will confirm availability if they can take the request.'}
                 </p>
                 {!isMarketLocked() && (
                   <div className="flex flex-wrap justify-center gap-4">
@@ -1065,7 +1053,7 @@ export default function HomePage() {
               Popular Mobile Phlebotomy Services by Location
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Find certified mobile phlebotomists in major cities and metropolitan areas
+              Browse mobile phlebotomy listings in major cities and metropolitan areas
             </p>
           </div>
 
@@ -1079,22 +1067,22 @@ export default function HomePage() {
               </div>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <Link href="/detroit-mi/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700 font-medium">
+                  <Link href="/us/michigan/detroit" className="text-primary-600 hover:text-primary-700 font-medium">
                     Detroit Mobile Phlebotomy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/dearborn-mi/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/michigan/dearborn" className="text-primary-600 hover:text-primary-700">
                     Dearborn Blood Draw Services
                   </Link>
                 </li>
                 <li>
-                  <Link href="/livonia-mi/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/michigan/detroit" className="text-primary-600 hover:text-primary-700">
                     Livonia At-Home Phlebotomy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/troy-mi/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/michigan/detroit" className="text-primary-600 hover:text-primary-700">
                     Troy Mobile Lab Collection
                   </Link>
                 </li>
@@ -1137,7 +1125,7 @@ export default function HomePage() {
               <h3 className="text-lg font-semibold text-gray-900 mb-3">Florida</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <Link href="/miami-fl/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/florida/miami" className="text-primary-600 hover:text-primary-700">
                     Mobile Phlebotomy in Miami
                   </Link>
                 </li>
@@ -1163,12 +1151,12 @@ export default function HomePage() {
               <h3 className="text-lg font-semibold text-gray-900 mb-3">Texas</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <Link href="/houston-tx/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/texas/houston" className="text-primary-600 hover:text-primary-700">
                     Houston Mobile Phlebotomy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/dallas-tx/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/texas/dallas" className="text-primary-600 hover:text-primary-700">
                     Dallas-Fort Worth Blood Draw
                   </Link>
                 </li>
@@ -1215,7 +1203,7 @@ export default function HomePage() {
               <h3 className="text-lg font-semibold text-gray-900 mb-3">Illinois</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <Link href="/chicago-il/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/illinois/chicago" className="text-primary-600 hover:text-primary-700">
                     Chicago Mobile Phlebotomy
                   </Link>
                 </li>
@@ -1241,7 +1229,7 @@ export default function HomePage() {
               <h3 className="text-lg font-semibold text-gray-900 mb-3">Ohio</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <Link href="/columbus-oh/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/ohio/columbus" className="text-primary-600 hover:text-primary-700">
                     Columbus Mobile Phlebotomy
                   </Link>
                 </li>
@@ -1267,7 +1255,7 @@ export default function HomePage() {
               <h3 className="text-lg font-semibold text-gray-900 mb-3">North Carolina</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <Link href="/charlotte-nc/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/north-carolina/charlotte" className="text-primary-600 hover:text-primary-700">
                     Charlotte Mobile Phlebotomy
                   </Link>
                 </li>
@@ -1293,17 +1281,17 @@ export default function HomePage() {
               <h3 className="text-lg font-semibold text-gray-900 mb-3">Massachusetts</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <Link href="/boston-ma/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/massachusetts/boston" className="text-primary-600 hover:text-primary-700">
                     Boston Mobile Phlebotomy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/worcester-ma/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/massachusetts/worcester" className="text-primary-600 hover:text-primary-700">
                     Worcester Blood Draw Services
                   </Link>
                 </li>
                 <li>
-                  <Link href="/lowell-ma/mobile-phlebotomy" className="text-primary-600 hover:text-primary-700">
+                  <Link href="/us/massachusetts/lowell" className="text-primary-600 hover:text-primary-700">
                     Lowell Mobile Lab Services
                   </Link>
                 </li>
@@ -1393,11 +1381,11 @@ export default function HomePage() {
                 <ul className="space-y-1 text-sm">
                   <li>
                     <Link href="/search?payment=Major%20Insurance" className="text-primary-600 hover:text-primary-700">
-                      Insurance Accepted
+                      Insurance and Visit Fees
                     </Link>
                   </li>
                   <li>
-                    <Link href="/search?payment=Medicare" className="text-primary-600 hover:text-primary-700">
+                    <Link href="/mobile-phlebotomy-insurance-coverage" className="text-primary-600 hover:text-primary-700">
                       Medicare Coverage
                     </Link>
                   </li>

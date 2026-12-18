@@ -34,7 +34,7 @@ export default function MobilePhlebotomyNearMePage() {
     },
     {
       question: 'How far in advance should I schedule a home blood draw?',
-      answer: 'Scheduling timelines depend on your location and provider availability. In major metropolitan areas, many mobile phlebotomy services offer same-day or next-day appointments when their schedule allows. In less populated regions, you may need to book 2-3 days in advance. If your tests require fasting or specific timing, plan accordingly. For routine wellness testing, scheduling 24-48 hours ahead is usually sufficient. For urgent medical needs, call providers directly to discuss expedited service options.'
+      answer: 'Scheduling depends on your ZIP, the service, and the provider?s schedule. Confirm timing directly with the provider.'
     },
     {
       question: 'Can mobile phlebotomists draw blood for any lab?',
@@ -46,7 +46,7 @@ export default function MobilePhlebotomyNearMePage() {
     },
     {
       question: 'Does MobilePhlebotomy.org provide medical advice or results?',
-      answer: 'No. MobilePhlebotomy.org is a directory website that lists mobile phlebotomy providers based on publicly available information. We do not provide medical advice, lab orders, test results, or healthcare services. Providers are independent businesses. Listings that carry the Verified badge have confirmed their contact details and service area with us; other listings come from public records. Confirm licensing, insurance acceptance, pricing, and qualifications directly with any provider before booking. Your test results will be delivered to your ordering healthcare provider or posted to your laboratory portal, never to this directory.'
+      answer: 'No. MobilePhlebotomy.org is a directory website that lists mobile phlebotomy providers based on publicly available information. We do not provide medical advice, lab orders, test results, or healthcare services. Providers are independent businesses. The Platform Verified badge reflects a listing status. Ask the provider about credentials and insurance. Confirm licensing, insurance acceptance, pricing, and qualifications directly with any provider before booking. Your test results will be delivered to your ordering healthcare provider or posted to your laboratory portal, never to this directory.'
     }
   ]
 
@@ -92,7 +92,7 @@ export default function MobilePhlebotomyNearMePage() {
         "name": "How far in advance should I schedule a home blood draw?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Scheduling timelines depend on your location and provider availability. In major metropolitan areas, many mobile phlebotomy services offer same-day or next-day appointments when their schedule allows. In less populated regions, you may need to book 2-3 days in advance. If your tests require fasting or specific timing, plan accordingly. For routine wellness testing, scheduling 24-48 hours ahead is usually sufficient. For urgent medical needs, call providers directly to discuss expedited service options."
+          "text": "Scheduling depends on your ZIP, the service, and the provider?s schedule. Confirm timing directly with the provider."
         }
       },
       {
@@ -116,7 +116,7 @@ export default function MobilePhlebotomyNearMePage() {
         "name": "Does MobilePhlebotomy.org provide medical advice or results?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. MobilePhlebotomy.org is a directory website that lists mobile phlebotomy providers based on publicly available information. We do not provide medical advice, lab orders, test results, or healthcare services. Providers are independent businesses. Listings that carry the Verified badge have confirmed their contact details and service area with us; other listings come from public records. Confirm licensing, insurance acceptance, pricing, and qualifications directly with any provider before booking. Your test results will be delivered to your ordering healthcare provider or posted to your laboratory portal, never to this directory."
+          "text": "No. MobilePhlebotomy.org is a directory website that lists mobile phlebotomy providers based on publicly available information. We do not provide medical advice, lab orders, test results, or healthcare services. Providers are independent businesses. The Platform Verified badge reflects a listing status. Ask the provider about credentials and insurance. Confirm licensing, insurance acceptance, pricing, and qualifications directly with any provider before booking. Your test results will be delivered to your ordering healthcare provider or posted to your laboratory portal, never to this directory."
         }
       }
     ]
@@ -143,7 +143,7 @@ export default function MobilePhlebotomyNearMePage() {
               Find licensed mobile phlebotomists who bring professional blood draw services directly to your home, office, or care facility anywhere in the United States.
             </p>
             <p className="text-lg text-primary-100 mb-8">
-              This comprehensive national guide explains how at-home blood draws work, what they cost, and how to find verified providers in your area. Submit a request below or browse our state-by-state directory.
+              This comprehensive national guide explains how at-home blood draws work, what they cost, and how to find providers in your area. Submit a request below or browse our state-by-state directory.
             </p>
             <p className="text-sm text-primary-200 italic">
               Providers listed here are independent businesses. Look for the Verified badge, and confirm credentials, pricing, and details directly with the provider before booking.
@@ -198,7 +198,7 @@ export default function MobilePhlebotomyNearMePage() {
             </p>
             <ul className="list-disc pl-6 space-y-3 my-6">
               <li>
-                <strong>Scheduling:</strong> You contact a mobile phlebotomy provider serving your area and schedule an appointment within a specific time window. Many providers offer same-day or next-day service in urban areas, though rural locations may require more advance notice.
+                <strong>Scheduling:</strong> You contact a mobile phlebotomy provider serving your area and schedule an appointment within a specific time window. Ask the provider to confirm your requested time.
               </li>
               <li>
                 <strong>Preparation:</strong> Follow any preparation instructions from your ordering healthcare provider (fasting, medication timing, hydration). The mobile phlebotomist will confirm these requirements when scheduling.
@@ -272,7 +272,7 @@ export default function MobilePhlebotomyNearMePage() {
             </p>
             <ul className="list-disc pl-6 space-y-2 my-6">
               <li>Travel distance from the provider&apos;s base location to your address</li>
-              <li>Appointment urgency (same-day, STAT, or emergency requests often cost more)</li>
+              <li>Requested appointment timing</li>
               <li>Time of service (early morning, evening, weekend, or holiday visits may incur surcharges)</li>
               <li>Number of patients at one location (some providers offer discounts for multiple family members or employees at a single address)</li>
               <li>Special handling requirements (pediatric draws, difficult access, specific timing for hormone tests)</li>
@@ -313,7 +313,7 @@ export default function MobilePhlebotomyNearMePage() {
                 <strong>Lab network status:</strong> Verify that the laboratory processing your samples is in your insurance network. Even if the mobile phlebotomist accepts your insurance card, if they send specimens to an out-of-network lab, you may face surprise bills.
               </li>
               <li>
-                <strong>Homebound coverage:</strong> Medicare and some private insurance plans may cover home phlebotomy for patients who are certified as homebound, recovering from surgery, or meet other medical criteria. This requires specific documentation from your physician.
+                <strong>Homebound coverage:</strong> Medicare has specific rules for specimen collection and travel. Ask the laboratory and your plan whether your home visit qualifies.
               </li>
               <li>
                 <strong>Mobile fee payment:</strong> Many mobile phlebotomy services operate on a cash-pay or credit card basis for the visit fee, even when the laboratory testing itself is billed to insurance. Always ask upfront about payment expectations.
