@@ -12,6 +12,7 @@ import { PremiumProviderSchema } from '@/components/seo/PremiumProviderSchema'
 import { STATE_DATA } from '@/data/states-full'
 import { cityByStateCity } from '@/data/cities-full'
 import { isProviderNoindex } from '@/lib/providerIndexing'
+import { CalmConnectOffer } from '@/components/ui/CalmConnectOffer'
 import { ProviderImage } from '@/components/ui/ProviderImage'
 import { ClaimBusinessButton } from '@/components/ui/ClaimBusinessButton'
 import { ProviderCTASection } from '@/components/ui/ProviderCTASection'
@@ -580,6 +581,7 @@ export default async function ProviderDetailPage({ params }: PageProps) {
                               {para.trim().replace(/\*\*/g, '')}
                             </p>
                           ))}
+                        {provider.slug === '-calmconnectmobile-' && <CalmConnectOffer />}
                         {primaryContactMatch && (
                           <p className="mt-3 text-sm">
                             <strong>Primary Contact:</strong> {primaryContactMatch[1]}
